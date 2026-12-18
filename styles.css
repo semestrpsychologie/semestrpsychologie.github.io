@@ -1555,3 +1555,28 @@
 .hero-cover .cover-meta strong{font-weight:700!important;letter-spacing:.13em!important}
 .hero-cover .cover-meta span{margin-left:auto!important;padding:5px 10px!important;border:1px solid rgba(77,33,79,.24)!important;border-radius:999px!important;background:rgba(255,255,255,.48)!important;font-size:.88em!important;letter-spacing:.06em!important;white-space:nowrap!important}
 @media(max-width:760px){.hero-cover .cover-meta{font-size:9px!important;margin-bottom:12px!important}.hero-cover .cover-meta span{padding:4px 8px!important}}
+
+
+/* Faster watercolor arrival and a modest 20% boost in pigment presence. */
+@keyframes pigmentRevealZen{
+  from{opacity:0;filter:blur(25px) saturate(.95);transform:scale(.84)}
+  to{opacity:var(--pigment-opacity);filter:blur(18px) saturate(1.12);transform:scale(1)}
+}
+.hero-watercolor .pigment{
+  animation:
+    pigmentRevealZen 2.4s cubic-bezier(.22,.61,.36,1) calc(var(--pigment-delay,0s)*.72) both,
+    pigmentBreathZen 8.5s ease-in-out calc((var(--pigment-delay,0s)*.72) + 2.4s) infinite alternate!important;
+  filter:saturate(1.12)!important;
+}
+.hero-watercolor .pigment-a{--pigment-opacity:.5934!important}
+.hero-watercolor .pigment-b{--pigment-opacity:.5658!important}
+.hero-watercolor .pigment-c{--pigment-opacity:.552!important}
+.hero-watercolor .pigment-d{--pigment-opacity:.5796!important}
+.hero-watercolor .pigment-e{--pigment-opacity:.4968!important}
+.hero-watercolor .pigment-f{--pigment-opacity:.5382!important}
+.hero-watercolor .pigment-g{--pigment-opacity:.4278!important}
+.hero-watercolor .pigment-h{--pigment-opacity:.3726!important}
+.hero-watercolor .pigment-i{--pigment-opacity:.345!important}
+@media(prefers-reduced-motion:reduce){
+  .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important}
+}
