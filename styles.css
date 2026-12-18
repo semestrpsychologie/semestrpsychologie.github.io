@@ -1633,3 +1633,61 @@
 .archive-more{display:flex;justify-content:center;margin:42px auto 0}
 .archive-more .button{min-width:230px;text-align:center}
 .issue-card .issue-image canvas{width:100%;height:auto;display:block;box-shadow:0 12px 30px #25172a22}
+
+
+/* Match every archive action to the outlined "Objednat fyzickou kopii" CTA.
+   Keep each control's existing dimensions; unify the surface and interaction. */
+.issue-card a.button,
+.library-item a.button,
+.archive-more .button{
+  background:#fff!important;
+  color:var(--p)!important;
+  border:1.5px solid #b995bd!important;
+  border-radius:9px!important;
+  box-shadow:0 4px 13px rgba(84,36,86,.08)!important;
+  transform:translateY(0) rotate(0)!important;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1.25),box-shadow .24s ease,background-color .24s ease,border-color .24s ease!important;
+}
+.issue-card a.button:hover,
+.issue-card a.button:focus-visible,
+.library-item a.button:hover,
+.library-item a.button:focus-visible,
+.archive-more .button:hover,
+.archive-more .button:focus-visible{
+  background:#f4e8f3!important;
+  color:var(--p)!important;
+  border-color:#9c70a3!important;
+  transform:translateY(-4px) rotate(1deg)!important;
+  box-shadow:0 9px 20px rgba(84,36,86,.16)!important;
+}
+.issue-card a.button:active,
+.library-item a.button:active,
+.archive-more .button:active{
+  transform:translateY(1px) scale(.98)!important;
+  box-shadow:0 2px 7px rgba(84,36,86,.1)!important;
+}
+.issue-xii-cover{
+  transform:none!important;
+  perspective:none!important;
+  overflow:hidden!important;
+  margin:0!important;
+  filter:drop-shadow(0 12px 20px rgba(37,23,42,.14))!important;
+  background:#eee7ee!important;
+}
+.issue-xii-cover::before,
+.issue-xii-cover::after{content:none!important;display:none!important}
+.issue-xii-cover canvas{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  background:#fff!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .issue-card a.button,.library-item a.button,.archive-more .button{transition:none!important}
+  .issue-card a.button:hover,.issue-card a.button:focus-visible,
+  .library-item a.button:hover,.library-item a.button:focus-visible,
+  .archive-more .button:hover,.archive-more .button:focus-visible{transform:none!important}
+}
