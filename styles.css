@@ -1453,3 +1453,44 @@
 .hero-watercolor .pigment-d{--pigment-opacity:.38!important}
 .hero-watercolor .pigment-e{--pigment-opacity:.32!important}
 .hero-watercolor .pigment-f{--pigment-opacity:.35!important}
+
+
+/* Larger, precisely aligned homepage issue mockup and caption. */
+.hero{
+  grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important;
+  gap:2.5%!important;
+}
+.hero-cover{
+  width:100%!important;
+  max-width:900px!important;
+  justify-self:stretch!important;
+}
+.hero-cover>p{
+  box-sizing:border-box!important;
+  width:100%!important;
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:baseline!important;
+  margin:0 0 14px!important;
+  padding:0!important;
+  gap:12px!important;
+  white-space:nowrap!important;
+  font-size:clamp(9px,.9vw,12px)!important;
+  letter-spacing:.1em!important;
+}
+.hero-cover>p:first-child{ text-align:left!important; }
+.hero-cover>p span{margin-left:auto!important;text-align:right!important}
+.hero-cover .pdf-cover{
+  width:100%!important;
+  margin:0!important;
+  transform:none!important;
+  filter:drop-shadow(14px 20px 17px rgba(32,18,35,.28))!important;
+}
+.hero-cover .pdf-cover img{
+  display:block!important;width:100%!important;height:auto!important;max-width:none!important;
+}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr!important;gap:34px!important}
+  .hero-cover{max-width:100%!important}
+  .hero-cover>p{font-size:8px!important;letter-spacing:.07em!important}
+}
