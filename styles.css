@@ -2014,28 +2014,33 @@ nav a.contact-link:focus-visible{
 }
 
 
-/* Anchor the handwritten note directly to the cover area, not to a separate flow row. */
+/* Handwritten newest-issue label: load Caveat reliably and tuck it against the cover. */
 .hero-cover{position:relative!important;padding-top:0!important}
 .hero-cover .cover-note{
-  position:absolute!important;top:-58px!important;left:8px!important;
+  position:absolute!important;top:-40px!important;left:8px!important;
   display:flex!important;flex-direction:column!important;align-items:flex-start!important;
   width:max-content!important;max-width:calc(100% - 8px)!important;
   margin:0!important;padding:0!important;
-  transform:rotate(-3deg)!important;white-space:nowrap!important;
-  font-family:"Caveat",cursive!important;font-size:clamp(24px,2.4vw,31px)!important;
-  font-weight:600!important;line-height:1!important;letter-spacing:0!important;color:var(--p)!important;
-  z-index:3!important;
+  transform:rotate(-2deg)!important;white-space:nowrap!important;
+  font-family:"Caveat","Comic Sans MS",cursive!important;
+  font-size:clamp(23px,2.25vw,29px)!important;font-style:normal!important;
+  font-weight:600!important;line-height:.92!important;letter-spacing:0!important;
+  color:var(--p)!important;z-index:5!important;
+  -webkit-font-smoothing:antialiased!important;
 }
 .hero-cover .cover-note span{display:block!important}
 .hero-cover .cover-note svg{
-  position:static!important;display:block!important;width:62px!important;height:42px!important;
-  margin:-1px 0 -3px 48px!important;overflow:visible!important;
+  position:static!important;display:block!important;width:52px!important;height:34px!important;
+  margin:-5px 0 -12px 38px!important;overflow:visible!important;
 }
-.hero-cover .pdf-cover{margin-top:12px!important}
+.hero-cover .pdf-cover{margin-top:0!important}
 @media(max-width:760px){
   .hero-cover{margin-top:8px!important}
-  .hero-cover .cover-note{top:-57px!important;left:3px!important;font-size:25px!important;transform:rotate(-2deg)!important}
-  .hero-cover .cover-note svg{width:56px!important;height:38px!important;margin:-1px 0 -3px 42px!important}
+  .hero-cover .cover-note{
+    top:-38px!important;left:3px!important;font-size:23px!important;
+    transform:rotate(-2deg)!important;
+  }
+  .hero-cover .cover-note svg{width:48px!important;height:32px!important;margin:-5px 0 -12px 34px!important}
 }
 
 
