@@ -1632,3 +1632,9 @@
   .hero{padding-left:7%!important;padding-right:7%!important;grid-template-columns:1fr!important;gap:40px!important}
   .hero-cover{max-width:100%!important;width:100%!important}
 }
+
+
+/* Nudge the current-issue mockup right to balance the hero composition. */
+@media(min-width:761px){
+  .hero-cover{transform:translateX(3.5%)!important}
+}
