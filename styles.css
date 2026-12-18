@@ -1907,8 +1907,8 @@ nav .library-nav-link:focus-visible{
 
 /* Unify every watercolor bloom: identical soft edges and pigment rendering. */
 .hero-watercolor .pigment{
-  filter:blur(24px) saturate(1.02)!important;
-  -webkit-filter:blur(24px) saturate(1.02)!important;
+  filter:blur(13px) saturate(1.12)!important;
+  -webkit-filter:blur(13px) saturate(1.12)!important;
 }
 
 
@@ -2113,11 +2113,11 @@ nav a.contact-link:focus-visible{
 }
 
 
-/* Place the handwritten issue label inside the PNG's own empty margin. */
+/* Place the handwritten issue label visibly lower on the cover. */
 .hero-cover{position:relative!important;padding-top:0!important}
 .hero-cover .cover-note{
   position:absolute!important;
-  top:8%!important;
+  top:18%!important;
   left:7%!important;
   z-index:8!important;
   display:flex!important;
@@ -2147,7 +2147,7 @@ nav a.contact-link:focus-visible{
 .hero-cover .pdf-cover{position:relative!important;margin-top:0!important}
 @media(max-width:760px){
   .hero-cover .cover-note{
-    top:8%!important;
+    top:16%!important;
     left:6%!important;
     font-size:23px!important;
   }
@@ -2158,38 +2158,44 @@ nav a.contact-link:focus-visible{
 }
 
 
-/* One continuous watercolor field: the hero pigment itself flows into the archive.
-   The same pigment shapes extend beyond the hero and dissolve gradually into paper. */
+/* Let the watercolor continue into the archive, then dissolve softly into the paper.
+   Keep the small pigment flecks visible instead of washing them out at the section edge. */
 .hero{
   overflow:visible!important;
   isolation:isolate!important;
+  background:var(--paper)!important;
 }
 .hero-watercolor{
   inset:0 0 auto 0!important;
   height:calc(100% + 320px)!important;
   overflow:visible!important;
   -webkit-mask-image:linear-gradient(to bottom,
-    #000 0%,
-    #000 66%,
-    rgba(0,0,0,.88) 76%,
-    rgba(0,0,0,.58) 86%,
-    rgba(0,0,0,.24) 95%,
+    #000 0%,#000 72%,
+    rgba(0,0,0,.94) 82%,
+    rgba(0,0,0,.72) 90%,
+    rgba(0,0,0,.34) 96%,
     transparent 100%)!important;
   mask-image:linear-gradient(to bottom,
-    #000 0%,
-    #000 66%,
-    rgba(0,0,0,.88) 76%,
-    rgba(0,0,0,.58) 86%,
-    rgba(0,0,0,.24) 95%,
+    #000 0%,#000 72%,
+    rgba(0,0,0,.94) 82%,
+    rgba(0,0,0,.72) 90%,
+    rgba(0,0,0,.34) 96%,
     transparent 100%)!important;
 }
 .hero-watercolor .pigment{overflow:visible!important}
-#archiv{position:relative!important;isolation:auto!important;background:transparent!important}
+.hero-watercolor .pigment-j,
+.hero-watercolor .pigment-k,
+.hero-watercolor .pigment-l,
+.hero-watercolor .pigment-m{
+  filter:blur(9px) saturate(1.12)!important;
+  -webkit-filter:blur(9px) saturate(1.12)!important;
+}
+#archiv{position:relative!important;isolation:auto!important;background:var(--paper)!important}
 #archiv::after{content:none!important;display:none!important}
 @media(max-width:760px){
   .hero-watercolor{height:calc(100% + 240px)!important}
   .hero-watercolor{
-    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.82) 77%,rgba(0,0,0,.48) 89%,transparent 100%)!important;
-    mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.82) 77%,rgba(0,0,0,.48) 89%,transparent 100%)!important;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 79%,rgba(0,0,0,.92) 87%,rgba(0,0,0,.62) 94%,transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 79%,rgba(0,0,0,.92) 87%,rgba(0,0,0,.62) 94%,transparent 100%)!important;
   }
 }
