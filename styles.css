@@ -1374,3 +1374,69 @@
 @media(prefers-reduced-motion:reduce){
  .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important;transform:none!important;filter:blur(22px) saturate(.92)!important}
 }
+
+
+/* Give every archive PDF link the same full watercolor button treatment as
+   "Objednat fyzickou kopii", while deliberately preserving its own sizing. */
+.issue-card a.button{
+  position:relative!important;
+  isolation:isolate!important;
+  z-index:0!important;
+  overflow:visible!important;
+  background:#fffafc!important;
+  color:var(--p)!important;
+  border:1.5px solid #b995bd!important;
+  border-radius:9px!important;
+  box-shadow:0 4px 13px rgba(84,36,86,.08)!important;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .65s ease,border-color .65s ease,background-color .65s ease!important;
+}
+.issue-card a.button::before,
+.issue-card a.button::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  border-radius:inherit!important;
+  inset:-12px -15px!important;
+  opacity:0!important;
+  background:
+    radial-gradient(ellipse at 24% 48%,rgba(172,119,190,.88) 0 15%,rgba(172,119,190,.42) 27%,transparent 51%),
+    radial-gradient(ellipse at 67% 54%,rgba(224,139,166,.82) 0 17%,rgba(224,139,166,.38) 31%,transparent 54%),
+    radial-gradient(ellipse at 46% 20%,rgba(193,174,221,.9) 0 13%,rgba(193,174,221,.4) 26%,transparent 48%),
+    radial-gradient(ellipse at 84% 24%,rgba(239,184,147,.76) 0 12%,rgba(239,184,147,.32) 25%,transparent 46%),
+    radial-gradient(ellipse at 42% 82%,rgba(190,205,177,.68) 0 11%,transparent 39%);
+  filter:blur(5px) saturate(1.12)!important;
+  transform:scale(.72) rotate(-10deg)!important;
+  transition:opacity .4s ease,transform 1.55s cubic-bezier(.16,.68,.22,1)!important;
+}
+.issue-card a.button::after{
+  inset:-9px -12px!important;
+  opacity:0!important;
+  filter:blur(4px) saturate(1.08)!important;
+  transform:scale(.78) rotate(7deg)!important;
+  transition:opacity .5s ease,transform 1.7s cubic-bezier(.16,.68,.22,1)!important;
+  background:
+    radial-gradient(ellipse at 30% 35%,rgba(193,174,221,.68) 0 14%,transparent 46%),
+    radial-gradient(ellipse at 70% 65%,rgba(224,139,166,.64) 0 16%,transparent 48%),
+    radial-gradient(ellipse at 52% 18%,rgba(226,194,111,.58) 0 12%,transparent 42%);
+}
+.issue-card a.button:hover,
+.issue-card a.button:focus-visible{
+  background:#f7edf7!important;
+  border-color:#9c70a3!important;
+  box-shadow:0 11px 26px rgba(84,36,86,.2)!important;
+  transform:translateY(-4px) rotate(1deg)!important;
+}
+.issue-card a.button:hover::before,
+.issue-card a.button:focus-visible::before{opacity:.528!important;transform:scale(1.08) rotate(3deg)!important}
+.issue-card a.button:hover::after,
+.issue-card a.button:focus-visible::after{opacity:.432!important;transform:scale(1.05) rotate(-3deg)!important}
+.issue-card a.button:active{transform:translateY(1px) scale(.98)!important}
+@media(max-width:760px){
+ .issue-card a.button::before{inset:-9px -11px!important}
+ .issue-card a.button::after{inset:-7px -9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .issue-card a.button,.issue-card a.button::before,.issue-card a.button::after{transition:none!important}
+ .issue-card a.button:hover,.issue-card a.button:focus-visible,.issue-card a.button:active{transform:none!important}
+}
