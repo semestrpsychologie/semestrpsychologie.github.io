@@ -1580,3 +1580,55 @@
 @media(prefers-reduced-motion:reduce){
   .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important}
 }
+
+
+/* Restore the archive PDF buttons to their earlier simple purple style. */
+.issue-card a.button{
+  position:relative!important;
+  isolation:auto!important;
+  z-index:auto!important;
+  overflow:hidden!important;
+  background:var(--p)!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background-color .2s ease!important;
+}
+.issue-card a.button::before,
+.issue-card a.button::after{
+  content:none!important;
+  display:none!important;
+}
+.issue-card a.button:hover,
+.issue-card a.button:focus-visible{
+  background:var(--pd)!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.issue-card a.button:active{
+  background:var(--pd)!important;
+  transform:none!important;
+}
+
+/* Give the current-issue PNG roughly 20% more room on desktop. */
+.hero{
+  padding-left:5%!important;
+  padding-right:5%!important;
+  grid-template-columns:minmax(0,.38fr) minmax(0,1.62fr)!important;
+  gap:3%!important;
+}
+.hero-cover{
+  max-width:1250px!important;
+  width:100%!important;
+  justify-self:stretch!important;
+}
+.hero-cover .pdf-cover{width:100%!important}
+.hero-cover .pdf-cover img{width:100%!important;max-width:none!important;height:auto!important}
+@media(max-width:760px){
+  .hero{padding-left:7%!important;padding-right:7%!important;grid-template-columns:1fr!important;gap:40px!important}
+  .hero-cover{max-width:100%!important;width:100%!important}
+}
