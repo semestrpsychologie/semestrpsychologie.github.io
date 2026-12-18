@@ -1107,3 +1107,21 @@
     opacity:var(--drop-opacity,.78)!important;
   }
 }
+
+
+/* The supplied hero artwork is already a complete 3D paperback + tablet render. */
+.hero-cover{max-width:510px;width:100%;justify-self:end;position:relative}
+.hero-cover>p{margin-bottom:10px}
+.hero-cover .pdf-cover{
+  margin:0!important;padding:0!important;overflow:visible!important;
+  transform:none!important;perspective:none!important;filter:none!important;
+  box-shadow:none!important;background:transparent!important;
+}
+.hero-cover .pdf-cover::before,.hero-cover .pdf-cover::after{display:none!important}
+.hero-cover .pdf-cover img{
+  display:block;width:100%;height:auto;object-fit:contain;
+  transform:none!important;box-shadow:none!important;filter:none!important;
+}
+@media(max-width:760px){
+  .hero-cover{max-width:430px;width:100%;margin:0 auto}
+}
