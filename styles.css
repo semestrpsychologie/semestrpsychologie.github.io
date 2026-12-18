@@ -1638,3 +1638,9 @@
 @media(min-width:761px){
   .hero-cover{transform:translateX(3.5%)!important}
 }
+
+
+/* Centered invitation to the full archive beneath the homepage issue grid. */
+.archive-more{display:flex;justify-content:center;margin:42px auto 0}
+.archive-more .button{min-width:230px;text-align:center}
+.issue-card .issue-image canvas{width:100%;height:auto;display:block;box-shadow:0 12px 30px #25172a22}
