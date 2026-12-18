@@ -1,0 +1,54 @@
+name: Deploy static website to GitHub Pages
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils imagemagick
+      - name: Extract first-page cover images from magazine PDFs
+        run: |
+          mkdir -p assets/covers
+          curl -fL "https://github.com/semestrpsychologie/semestr-psychologie/releases/download/archive-v1/nabozenstvi.a.spiritualita.tisk.pdf" -o /tmp/spiritualita.pdf
+          curl -fL "https://github.com/semestrpsychologie/semestr-psychologie/releases/download/archive-v1/TISK.xvii.vydani.pdf" -o /tmp/xvii.pdf
+          curl -fL "https://github.com/semestrpsychologie/semestr-psychologie/releases/download/archive-v1/SP.-.SPANEK.-.tisk.pdf" -o /tmp/spanek.pdf
+          curl -fL "https://github.com/semestrpsychologie/semestr-psychologie/releases/download/archive-v1/SP_dusevni_nemoce.pdf" -o /tmp/dusevni-nemoci.pdf
+          curl -fL "https://github.com/semestrpsychologie/semestr-psychologie/releases/download/archive-v1/SP_mosty_porozumeni_sila_rodinnych_vztahu.pdf" -o /tmp/mosty.pdf
+          pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/spiritualita.pdf assets/covers/spiritualita
+          pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/xvii.pdf assets/covers/xvii
+          pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/spanek.pdf assets/covers/spanek
+          pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/dusevni-nemoci.pdf assets/covers/dusevni-nemoci
+          pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/mosty.pdf assets/covers/mosty
+          # First cut away the outer page margin where printer registration/crop marks sit,
+          # then trim any remaining near-white surround around the actual printed cover.
+          for cover in assets/covers/*.jpg; do
+            magick "$cover" -gravity center -crop 86%x86%+0+0 +repage -fuzz 16% -trim +repage "$cover"
+          done
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
