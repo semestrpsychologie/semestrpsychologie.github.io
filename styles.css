@@ -1989,23 +1989,9 @@ nav a.contact-link:focus-visible{
     radial-gradient(ellipse at 64% 38%,rgba(224,174,194,.34) 0 4%,transparent 16%);
 }
 
-
-/* Let the watercolor beneath the editorial-team cards show through consistently. */
-#tym .team-hierarchy{
-  background:transparent!important;
-}
-#tym .team-tier{
-  position:relative!important;
-  isolation:isolate!important;
-  background:#f8f3f0 url("assets/editorial-watercolor.svg") center/cover no-repeat!important;
-}
-#tym .editorial-team .team-person{
-  background:rgba(255,253,251,.22)!important;
-  background-color:rgba(255,253,251,.22)!important;
-  background-image:none!important;
-  backdrop-filter:blur(2px)!important;
-  -webkit-backdrop-filter:blur(2px)!important;
-}
+/* Editorial cards: retain their role colors and let a little of the section texture show through. */
+#tym .leadership-team .team-person{background:rgba(247,241,247,.88)}
+#tym .editorial-team .team-person{background:rgba(255,255,255,.86)}
 
 
 /* Handwritten callout pointing to the current issue cover. */
