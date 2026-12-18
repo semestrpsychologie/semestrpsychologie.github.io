@@ -1220,3 +1220,26 @@
   );
 }
 .team-hierarchy>.team-tier{position:relative;z-index:1}
+
+
+/* Final hero layering and entrance timing: watercolor sits behind content; text animates in its own grid column. */
+.hero{position:relative!important;isolation:isolate!important;overflow:hidden}
+.hero-watercolor{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;pointer-events:none}
+.hero-watercolor .pigment{position:absolute!important;display:block!important;mix-blend-mode:multiply}
+.hero>div:nth-of-type(2){position:relative!important;z-index:2!important}
+.hero>.hero-cover{position:relative!important;z-index:2!important}
+.hero>div:nth-of-type(2)>*{
+  animation:heroTextArrive .85s cubic-bezier(.2,.7,.25,1) both;
+}
+.hero>div:nth-of-type(2)>.eyebrow{animation-delay:.08s}
+.hero>div:nth-of-type(2)>h1{animation-delay:.2s}
+.hero>div:nth-of-type(2)>.lead{animation-delay:.34s}
+.hero>div:nth-of-type(2)>.hero-actions{animation-delay:.5s}
+.hero>.hero-cover{animation:heroTextArrive .95s cubic-bezier(.2,.7,.25,1) .38s both}
+.hero::before,.hero::after,
+.hero>div:nth-of-type(2)::before,
+.hero>.hero-cover::before,.hero>.hero-cover::after{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ .hero>div:nth-of-type(2)>*,.hero>.hero-cover{animation:none!important;opacity:1!important;transform:none!important}
+ .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important;transform:none!important}
+}
