@@ -2199,3 +2199,55 @@ nav a.contact-link:focus-visible{
     mask-image:linear-gradient(to bottom,#000 0%,#000 79%,rgba(0,0,0,.92) 87%,rgba(0,0,0,.62) 94%,transparent 100%)!important;
   }
 }
+
+/* Seamless watercolor bridge: let the hero pigment paint behind the archive
+   instead of being trapped inside the hero's isolated stacking context. */
+.hero{
+  isolation:auto!important;
+  overflow:visible!important;
+}
+.hero-watercolor{
+  z-index:0!important;
+  height:calc(100% + 320px)!important;
+  -webkit-mask-image:linear-gradient(to bottom,
+    #000 0%,#000 43%,
+    rgba(0,0,0,.96) 55%,
+    rgba(0,0,0,.82) 68%,
+    rgba(0,0,0,.56) 80%,
+    rgba(0,0,0,.24) 92%,
+    transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,
+    #000 0%,#000 43%,
+    rgba(0,0,0,.96) 55%,
+    rgba(0,0,0,.82) 68%,
+    rgba(0,0,0,.56) 80%,
+    rgba(0,0,0,.24) 92%,
+    transparent 100%)!important;
+}
+.hero>div:not(.hero-watercolor){position:relative;z-index:1}
+#archiv{
+  background:transparent!important;
+}
+#archiv>*{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:760px){
+  .hero-watercolor{
+    height:calc(100% + 240px)!important;
+    -webkit-mask-image:linear-gradient(to bottom,
+      #000 0%,#000 52%,
+      rgba(0,0,0,.95) 63%,
+      rgba(0,0,0,.78) 75%,
+      rgba(0,0,0,.48) 87%,
+      rgba(0,0,0,.18) 96%,
+      transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,
+      #000 0%,#000 52%,
+      rgba(0,0,0,.95) 63%,
+      rgba(0,0,0,.78) 75%,
+      rgba(0,0,0,.48) 87%,
+      rgba(0,0,0,.18) 96%,
+      transparent 100%)!important;
+  }
+}
