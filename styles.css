@@ -2035,3 +2035,14 @@ nav a.contact-link:focus-visible{
   .hero-cover .cover-note{font-size:27px!important;margin:0 0 -8px 0!important;transform:rotate(-2deg)!important}
   .hero-cover .cover-note svg{width:64px!important;height:44px!important;margin:-1px 0 -1px 48px!important}
 }
+
+
+/* Let the existing watercolor canvas show through each editorial-team card.
+   Only the card fill changes; the artwork, borders, badges, and layout stay intact. */
+#tym .team-hierarchy .team-person{
+  background:rgba(255,253,251,.24)!important;
+  background-color:rgba(255,253,251,.24)!important;
+  background-image:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
