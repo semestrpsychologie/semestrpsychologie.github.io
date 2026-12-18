@@ -1125,3 +1125,65 @@
 @media(max-width:760px){
   .hero-cover{max-width:430px;width:100%;margin:0 auto}
 }
+
+
+/* Visible watercolor blooms: real positioned elements, not pseudo-elements. */
+.hero{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#f8f7f5!important;
+}
+.hero-watercolor{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.hero-watercolor .pigment{
+  position:absolute;display:block;border-radius:48% 52% 61% 39% / 43% 38% 62% 57%;
+  opacity:0;filter:blur(13px) saturate(1.12);
+  transform:scale(.72) rotate(-12deg);
+  animation:semestrPigmentBloom 1.9s cubic-bezier(.18,.68,.25,1) forwards;
+  mix-blend-mode:multiply;
+}
+@keyframes semestrPigmentBloom{
+  0%{opacity:0;transform:scale(.68) rotate(-12deg)}
+  65%{opacity:var(--pigment-opacity);transform:scale(1.06) rotate(3deg)}
+  100%{opacity:var(--pigment-opacity);transform:scale(1) rotate(0)}
+}
+.pigment-a{
+  --pigment-opacity:.56;left:-65px;top:-85px;width:390px;height:300px;
+  background:radial-gradient(ellipse at 42% 48%,#b58ac5 0 17%,#c9a6d2 34%,rgba(201,166,210,.48) 52%,transparent 73%);
+  animation-delay:.08s!important;
+}
+.pigment-b{
+  --pigment-opacity:.55;right:4%;top:-105px;width:330px;height:300px;
+  background:radial-gradient(ellipse at 50% 50%,#d99fb7 0 18%,#e6b9c9 37%,rgba(230,185,201,.42) 57%,transparent 74%);
+  animation-delay:.42s!important;
+}
+.pigment-c{
+  --pigment-opacity:.5;left:28%;bottom:-165px;width:390px;height:300px;
+  background:radial-gradient(ellipse at 50% 50%,#b3c2a9 0 17%,#c8d0b9 38%,rgba(200,208,185,.42) 58%,transparent 75%);
+  animation-delay:.72s!important;
+}
+.pigment-d{
+  --pigment-opacity:.55;right:-90px;bottom:-75px;width:380px;height:310px;
+  background:radial-gradient(ellipse at 45% 45%,#d8a1a0 0 18%,#e4bdb2 38%,rgba(228,189,178,.4) 57%,transparent 75%);
+  animation-delay:1.02s!important;
+}
+.pigment-e{
+  --pigment-opacity:.43;left:48%;top:26%;width:245px;height:220px;
+  background:radial-gradient(ellipse at 50% 50%,#c4a6d0 0 16%,#d4bfd9 36%,rgba(212,191,217,.35) 58%,transparent 75%);
+  animation-delay:1.32s!important;
+}
+.hero>div:not(.hero-watercolor){position:relative;z-index:1}
+.hero-watercolor{z-index:0}
+.hero>div:first-of-type:not(.hero-watercolor){z-index:1}
+@media(max-width:760px){
+ .pigment-a{left:-130px;top:-70px;width:300px;height:240px}
+ .pigment-b{right:-120px;top:15%;width:260px;height:230px}
+ .pigment-c{left:-75px;bottom:-130px;width:300px;height:230px}
+ .pigment-d{right:-140px;bottom:-65px;width:300px;height:240px}
+ .pigment-e{left:36%;top:43%;width:190px;height:170px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important;transform:none!important}
+}
