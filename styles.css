@@ -2207,3 +2207,29 @@ nav a.contact-link:focus-visible{
   position:relative!important;
   z-index:1!important;
 }
+
+
+/* Real overlap element: paints after the clipped hero and before the archive. */
+.hero-archive-transition{
+  position:relative!important;
+  z-index:2!important;
+  height:230px!important;
+  margin-top:-145px!important;
+  margin-bottom:-105px!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(to bottom,rgba(250,249,246,0) 0%,rgba(250,249,246,.04) 24%,rgba(250,249,246,.35) 68%,var(--paper) 100%),
+    radial-gradient(ellipse 32% 75% at 8% 38%,rgba(190,151,204,.34) 0%,rgba(190,151,204,.19) 38%,transparent 100%),
+    radial-gradient(ellipse 35% 78% at 39% 20%,rgba(224,174,194,.29) 0%,rgba(224,174,194,.14) 42%,transparent 100%),
+    radial-gradient(ellipse 34% 78% at 72% 34%,rgba(183,160,207,.31) 0%,rgba(183,160,207,.14) 42%,transparent 100%),
+    radial-gradient(ellipse 28% 72% at 98% 43%,rgba(224,174,194,.25) 0%,transparent 100%)!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 18%,black 66%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,transparent 0%,black 18%,black 66%,transparent 100%)!important;
+}
+@media(max-width:760px){
+  .hero-archive-transition{
+    height:185px!important;
+    margin-top:-95px!important;
+    margin-bottom:-90px!important;
+  }
+}
