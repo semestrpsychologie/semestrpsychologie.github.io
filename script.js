@@ -4,12 +4,14 @@ const menu=document.querySelector(".menu");const nav=document.querySelector("nav
 
 /* Render the first page of the XII issue PDF as its archive cover. */
 (async()=>{
-  const canvases=document.querySelectorAll("canvas[data-pdf-cover]");
-  if(!canvases.length||!window.pdfjsLib)return;
+  const covers=document.querySelectorAll("[data-pdf-cover]");
+  if(!covers.length||!window.pdfjsLib)return;
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  for(const canvas of canvases){
+  for(const cover of covers){
+    const canvas=cover.tagName==="CANVAS"?cover:cover.querySelector("canvas");
+    if(!canvas)continue;
     try{
-      const pdf=await pdfjsLib.getDocument({url:canvas.dataset.pdfCover}).promise;
+      const pdf=await pdfjsLib.getDocument({url:cover.dataset.pdfCover}).promise;
       const page=await pdf.getPage(1);
       const viewport=page.getViewport({scale:1.15});
       const context=canvas.getContext("2d");
