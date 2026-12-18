@@ -1910,3 +1910,16 @@ nav .library-nav-link:focus-visible{
   filter:blur(24px) saturate(1.02)!important;
   -webkit-filter:blur(24px) saturate(1.02)!important;
 }
+
+
+/* Support-section body copy follows the site's main editorial typography. */
+.support>div:nth-child(2)>p{
+  font-size:18px!important;
+  line-height:1.85!important;
+}
+@media(max-width:760px){
+  .support>div:nth-child(2)>p{
+    font-size:16px!important;
+    line-height:1.85!important;
+  }
+}
