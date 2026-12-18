@@ -2394,29 +2394,47 @@ nav a.contact-link:focus-visible{
 }
 
 
-/* Mobile watercolor visibility fix: the artwork is painted by ::before,
-   not the container background. Keep it inside the stacking context and
-   stretch it over the complete stacked team section. */
+/* Mobile team watercolor: use a portrait composition rather than stretching
+   the wide desktop artwork across a tall stack of cards. Pigment is distributed
+   from top to bottom; no blur filter is used. */
 @media(max-width:760px){
-  #tym .team-hierarchy{position:relative!important;isolation:isolate!important;overflow:hidden}
+  #tym .team-hierarchy{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+    background:#f8f3f0!important;
+  }
   #tym .team-hierarchy::before{
     content:""!important;
     position:absolute!important;
     z-index:0!important;
     inset:0!important;
     display:block!important;
-    background-image:url("assets/editorial-watercolor.svg")!important;
-    background-position:center center!important;
-    background-size:100% 100%!important;
-    background-repeat:no-repeat!important;
-    filter:saturate(1.35) blur(8px)!important;
-    opacity:1!important;
     pointer-events:none!important;
+    opacity:1!important;
+    filter:none!important;
+    background-image:
+      radial-gradient(ellipse 66% 11% at 8% 5%,rgba(185,160,206,.58) 0%,rgba(200,179,216,.30) 48%,transparent 100%),
+      radial-gradient(ellipse 70% 10% at 96% 17%,rgba(214,154,171,.52) 0%,rgba(228,183,193,.27) 50%,transparent 100%),
+      radial-gradient(ellipse 72% 11% at 10% 31%,rgba(158,182,155,.50) 0%,rgba(185,203,181,.25) 52%,transparent 100%),
+      radial-gradient(ellipse 72% 12% at 96% 45%,rgba(217,177,141,.50) 0%,rgba(233,201,169,.25) 52%,transparent 100%),
+      radial-gradient(ellipse 68% 11% at 7% 60%,rgba(158,175,204,.50) 0%,rgba(189,201,220,.25) 52%,transparent 100%),
+      radial-gradient(ellipse 74% 12% at 96% 75%,rgba(185,160,206,.48) 0%,rgba(200,179,216,.24) 52%,transparent 100%),
+      radial-gradient(ellipse 72% 12% at 12% 94%,rgba(214,154,171,.48) 0%,rgba(228,183,193,.24) 52%,transparent 100%),
+      linear-gradient(135deg,#faf5f2,#f8f2ef 55%,#f4f0ed)!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
   }
-  #tym .team-hierarchy>.team-tier{position:relative!important;z-index:1!important}
+  #tym .team-hierarchy>.team-tier{
+    position:relative!important;
+    z-index:1!important;
+  }
   #tym .team-hierarchy .team-person{
     background:rgba(255,253,251,.12)!important;
     background-color:rgba(255,253,251,.12)!important;
     background-image:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
   }
 }
