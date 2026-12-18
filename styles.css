@@ -2111,3 +2111,48 @@ nav a.contact-link:focus-visible{
   font-weight:600!important;
   font-style:normal!important;
 }
+
+
+/* Place the handwritten issue label inside the PNG's own empty margin. */
+.hero-cover{position:relative!important;padding-top:0!important}
+.hero-cover .cover-note{
+  position:absolute!important;
+  top:5%!important;
+  left:7%!important;
+  z-index:8!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  width:max-content!important;
+  max-width:86%!important;
+  margin:0!important;
+  padding:0!important;
+  transform:rotate(-3deg)!important;
+  white-space:nowrap!important;
+  font-family:"CaveatLocal","Caveat","Comic Sans MS",cursive!important;
+  font-size:clamp(23px,2.25vw,30px)!important;
+  font-weight:600!important;
+  line-height:.92!important;
+  color:var(--p)!important;
+  text-shadow:0 1px 2px rgba(255,255,255,.55)!important;
+}
+.hero-cover .cover-note svg{
+  position:static!important;
+  display:block!important;
+  width:58px!important;
+  height:36px!important;
+  margin:-3px 0 0 42px!important;
+  overflow:visible!important;
+}
+.hero-cover .pdf-cover{position:relative!important;margin-top:0!important}
+@media(max-width:760px){
+  .hero-cover .cover-note{
+    top:5%!important;
+    left:6%!important;
+    font-size:23px!important;
+  }
+  .hero-cover .cover-note svg{
+    width:48px!important;height:31px!important;
+    margin:-2px 0 0 34px!important;
+  }
+}
