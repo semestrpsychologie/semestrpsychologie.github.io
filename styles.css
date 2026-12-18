@@ -996,7 +996,5 @@
   .hero::before,.hero::after,.hero>div:first-child::before,
   .hero-cover::before,.hero-cover::after{
     animation:none!important;
-    opacity:initial;
-    transform:none;
   }
 }
