@@ -13,3 +13,5 @@ Kontaktní údaje, Instagram, tým, možnosti podpory, starší vydání a finá
 
 ## Hosting
 Web je připraven pro GitHub Pages. Redakční CMS bude následovat jako samostatný krok po schválení vizuálního návrhu.
+
+Deployment refresh: ensure the latest magazine cover assets are published.
