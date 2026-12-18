@@ -2017,7 +2017,7 @@ nav a.contact-link:focus-visible{
 /* Handwritten newest-issue label: load Caveat reliably and tuck it against the cover. */
 .hero-cover{position:relative!important;padding-top:0!important}
 .hero-cover .cover-note{
-  position:absolute!important;top:-40px!important;left:8px!important;
+  position:absolute!important;top:-22px!important;left:8px!important;
   display:flex!important;flex-direction:column!important;align-items:flex-start!important;
   width:max-content!important;max-width:calc(100% - 8px)!important;
   margin:0!important;padding:0!important;
@@ -2037,7 +2037,7 @@ nav a.contact-link:focus-visible{
 @media(max-width:760px){
   .hero-cover{margin-top:8px!important}
   .hero-cover .cover-note{
-    top:-38px!important;left:3px!important;font-size:23px!important;
+    top:-20px!important;left:3px!important;font-size:23px!important;
     transform:rotate(-2deg)!important;
   }
   .hero-cover .cover-note svg{width:48px!important;height:32px!important;margin:-5px 0 -12px 34px!important}
