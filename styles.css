@@ -2006,3 +2006,23 @@ nav a.contact-link:focus-visible{
   backdrop-filter:blur(2px)!important;
   -webkit-backdrop-filter:blur(2px)!important;
 }
+
+
+/* Handwritten callout pointing to the current issue cover. */
+.hero-cover{position:relative!important;padding-top:44px!important}
+.hero-cover .cover-note{
+  position:absolute!important;z-index:3!important;top:-25px!important;left:-8px!important;
+  color:var(--p)!important;font-family:"Caveat",cursive!important;
+  font-size:clamp(23px,2.4vw,31px)!important;font-weight:600!important;
+  line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;
+  transform:rotate(-4deg)!important;
+}
+.hero-cover .cover-note svg{
+  position:absolute!important;left:48%!important;top:13px!important;
+  width:142px!important;height:78px!important;overflow:visible!important;
+}
+@media(max-width:760px){
+  .hero-cover{padding-top:38px!important}
+  .hero-cover .cover-note{top:-22px!important;left:0!important;font-size:25px!important}
+  .hero-cover .cover-note svg{width:112px!important;height:64px!important;left:48%!important;top:13px!important}
+}
