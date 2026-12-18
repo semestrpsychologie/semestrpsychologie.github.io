@@ -2392,3 +2392,31 @@ nav a.contact-link:focus-visible{
     background-color:rgba(255,253,251,.16)!important;
   }
 }
+
+
+/* Mobile watercolor visibility fix: the artwork is painted by ::before,
+   not the container background. Keep it inside the stacking context and
+   stretch it over the complete stacked team section. */
+@media(max-width:760px){
+  #tym .team-hierarchy{position:relative!important;isolation:isolate!important;overflow:hidden}
+  #tym .team-hierarchy::before{
+    content:""!important;
+    position:absolute!important;
+    z-index:0!important;
+    inset:0!important;
+    display:block!important;
+    background-image:url("assets/editorial-watercolor.svg")!important;
+    background-position:center center!important;
+    background-size:100% 100%!important;
+    background-repeat:no-repeat!important;
+    filter:saturate(1.35) blur(8px)!important;
+    opacity:1!important;
+    pointer-events:none!important;
+  }
+  #tym .team-hierarchy>.team-tier{position:relative!important;z-index:1!important}
+  #tym .team-hierarchy .team-person{
+    background:rgba(255,253,251,.12)!important;
+    background-color:rgba(255,253,251,.12)!important;
+    background-image:none!important;
+  }
+}
