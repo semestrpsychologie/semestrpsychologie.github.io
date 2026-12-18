@@ -1925,12 +1925,6 @@ nav .library-nav-link:focus-visible{
 }
 
 
-/* Keep the italic hero-title phrase together instead of splitting after its first word. */
-.hero h1 em{white-space:nowrap!important}
-@media(max-width:760px){
-  .hero h1{font-size:48px!important}
-}
-
 
 /* Keep the contact navigation button legible on hover. */
 nav a.contact-link,
