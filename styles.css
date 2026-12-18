@@ -1734,3 +1734,59 @@
   .archive-pdf-button:hover,.archive-pdf-button:focus-visible,
   .archive-more .button:hover,.archive-more .button:focus-visible{transform:none!important}
 }
+
+
+/* Final, specificity-safe match to the primary "Prozkoumat vydání" CTA.
+   These selectors intentionally outrank older archive-button overrides. */
+.issue-card a.button.archive-pdf-button,
+.library-item a.button.archive-pdf-button,
+.archive-more a.button.archive-pdf-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:54px!important;
+  padding:18px 23px!important;
+  font-size:11px!important;
+  background:var(--p)!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:9px!important;
+  box-shadow:0 5px 0 #35163a,0 8px 17px rgba(62,25,68,.13)!important;
+  transform:translateY(0) rotate(0)!important;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1.25),box-shadow .24s ease,background-color .24s ease!important;
+}
+.issue-card a.button.archive-pdf-button:hover,
+.issue-card a.button.archive-pdf-button:focus-visible,
+.library-item a.button.archive-pdf-button:hover,
+.library-item a.button.archive-pdf-button:focus-visible,
+.archive-more a.button.archive-pdf-button:hover,
+.archive-more a.button.archive-pdf-button:focus-visible{
+  background:var(--p)!important;
+  color:#fff!important;
+  transform:translateY(-4px) rotate(-1deg)!important;
+  box-shadow:0 8px 0 #35163a,0 13px 22px rgba(62,25,68,.2)!important;
+}
+.issue-card a.button.archive-pdf-button:active,
+.library-item a.button.archive-pdf-button:active,
+.archive-more a.button.archive-pdf-button:active{
+  background:var(--p)!important;
+  color:#fff!important;
+  transform:translateY(1px) scale(.98)!important;
+  box-shadow:0 2px 0 #35163a,0 4px 9px rgba(62,25,68,.12)!important;
+}
+@media(max-width:760px){
+  .issue-card a.button.archive-pdf-button,
+  .library-item a.button.archive-pdf-button,
+  .archive-more a.button.archive-pdf-button{min-height:52px!important;padding:16px 17px!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .issue-card a.button.archive-pdf-button,
+  .library-item a.button.archive-pdf-button,
+  .archive-more a.button.archive-pdf-button{transition:none!important}
+  .issue-card a.button.archive-pdf-button:hover,
+  .library-item a.button.archive-pdf-button:hover,
+  .archive-more a.button.archive-pdf-button:hover{transform:none!important}
+}
+.issue-xii-cover{display:block!important;aspect-ratio:auto!important;background:transparent!important}
+.issue-xii-cover img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;box-shadow:0 12px 30px #25172a22!important}
