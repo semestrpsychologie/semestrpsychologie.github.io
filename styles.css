@@ -1187,3 +1187,36 @@
 @media(prefers-reduced-motion:reduce){
  .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important;transform:none!important}
 }
+
+
+/* Náš tým: richer, closer watercolor with irregular painted perimeter. */
+.team-hierarchy{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#f8f3f0!important;
+}
+.team-hierarchy::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-8%;
+  border-radius:0;
+  background:url("assets/editorial-watercolor.svg") center center/120% 120% no-repeat;
+  filter:saturate(1.44) contrast(1.06);
+  opacity:1;
+  pointer-events:none;
+  clip-path:polygon(
+    1% 4%,5% 3%,8% 4%,12% 2%,16% 4%,20% 3%,24% 5%,29% 3%,
+    34% 4%,39% 2%,44% 4%,49% 3%,54% 5%,59% 2%,64% 4%,69% 3%,
+    74% 5%,79% 2%,84% 4%,89% 3%,94% 5%,98% 3%,99% 9%,
+    97% 14%,99% 19%,97% 24%,99% 30%,97% 36%,99% 42%,97% 48%,
+    99% 54%,97% 60%,99% 66%,97% 72%,99% 78%,97% 84%,99% 90%,
+    96% 96%,91% 94%,86% 97%,81% 95%,76% 98%,71% 95%,66% 97%,
+    61% 95%,56% 98%,51% 95%,46% 97%,41% 95%,36% 98%,31% 95%,
+    26% 97%,21% 95%,16% 98%,11% 95%,6% 97%,2% 94%,3% 88%,
+    1% 82%,3% 76%,1% 70%,3% 64%,1% 58%,3% 52%,1% 46%,
+    3% 40%,1% 34%,3% 28%,1% 22%,3% 16%,1% 10%
+  );
+}
+.team-hierarchy>.team-tier{position:relative;z-index:1}
