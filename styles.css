@@ -2251,3 +2251,28 @@ nav a.contact-link:focus-visible{
       transparent 100%)!important;
   }
 }
+
+/* Keep the lower edge clean: move the two lower watercolor blooms upward
+   so the hero-to-archive transition can dissolve into uninterrupted paper. */
+.hero-watercolor .pigment-c{
+  left:9%!important;
+  top:12%!important;
+  bottom:auto!important;
+}
+.hero-watercolor .pigment-d{
+  right:8%!important;
+  top:30%!important;
+  bottom:auto!important;
+}
+@media(max-width:760px){
+  .hero-watercolor .pigment-c{
+    left:-5%!important;
+    top:19%!important;
+    bottom:auto!important;
+  }
+  .hero-watercolor .pigment-d{
+    right:-8%!important;
+    top:39%!important;
+    bottom:auto!important;
+  }
+}
