@@ -2014,26 +2014,26 @@ nav a.contact-link:focus-visible{
 }
 
 
-/* Keep the handwritten issue note above the cover, with its arrow flowing toward the image. */
+/* Handwritten newest-issue note: tuck the arrow and label close to the cover. */
 .hero-cover{padding-top:0!important}
 .hero-cover .cover-note{
   position:relative!important;top:auto!important;left:auto!important;
   display:flex!important;flex-direction:column!important;align-items:flex-start!important;
   width:max-content!important;max-width:100%!important;
-  margin:0 0 -7px 2px!important;padding:0!important;
+  margin:0 0 -25px 2px!important;padding:0!important;
   transform:rotate(-3deg)!important;white-space:nowrap!important;
   font-family:"Caveat",cursive!important;font-size:clamp(25px,2.5vw,33px)!important;
   font-weight:600!important;line-height:1!important;letter-spacing:0!important;color:var(--p)!important;
 }
 .hero-cover .cover-note span{display:block!important}
 .hero-cover .cover-note svg{
-  position:static!important;display:block!important;width:70px!important;height:48px!important;
-  margin:-1px 0 -2px 54px!important;overflow:visible!important;
+  position:static!important;display:block!important;width:58px!important;height:39px!important;
+  margin:-2px 0 -2px 43px!important;overflow:visible!important;
 }
 @media(max-width:760px){
   .hero-cover{padding-top:0!important;margin-top:8px!important}
-  .hero-cover .cover-note{font-size:27px!important;margin:0 0 -8px 0!important;transform:rotate(-2deg)!important}
-  .hero-cover .cover-note svg{width:64px!important;height:44px!important;margin:-1px 0 -1px 48px!important}
+  .hero-cover .cover-note{font-size:27px!important;margin:0 0 -22px 0!important;transform:rotate(-2deg)!important}
+  .hero-cover .cover-note svg{width:54px!important;height:36px!important;margin:-2px 0 -2px 39px!important}
 }
 
 
