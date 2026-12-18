@@ -944,3 +944,19 @@
   .support{padding:55px 6%;overflow:hidden}
   footer{padding-left:6%;padding-right:6%}
 }
+
+
+/* Náš tým: increase watercolor pigment intensity by 20% without affecting the homepage artwork. */
+.team-hierarchy{
+  background:#f8f3f0!important;
+}
+.team-hierarchy::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:inherit;
+  background:url("assets/editorial-watercolor.svg") center/100% 100% no-repeat;
+  filter:saturate(1.2);
+  pointer-events:none;
+}
