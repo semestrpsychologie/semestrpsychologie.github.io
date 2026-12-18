@@ -1800,3 +1800,20 @@
 @media(max-width:760px){
   .about-copy p{font-size:14.5px!important;line-height:1.85!important}
 }
+
+
+/* Apply the same paperback 3D cover mockup to every Knihovnička issue. */
+.library-item .pdf-cover{
+  --book-depth:7px;
+  width:100%;
+  margin:9px 22px 22px 4px;
+}
+.library-item .pdf-cover img{
+  width:100%;
+  aspect-ratio:.70;
+  height:auto;
+  object-fit:cover;
+}
+@media(max-width:760px){
+  .library-item .pdf-cover{--book-depth:6px;margin-right:19px}
+}
