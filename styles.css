@@ -2276,3 +2276,54 @@ nav a.contact-link:focus-visible{
     bottom:auto!important;
   }
 }
+
+
+/* Enrich the hero with a few soft watercolor blooms around the copy and cover. */
+.hero-watercolor .pigment-n,
+.hero-watercolor .pigment-o,
+.hero-watercolor .pigment-p,
+.hero-watercolor .pigment-q{
+  opacity:0;
+  filter:blur(11px) saturate(1.13)!important;
+  -webkit-filter:blur(11px) saturate(1.13)!important;
+}
+.hero-watercolor .pigment-n{
+  --pigment-opacity:.38;--pigment-delay:1.05s;
+  left:2%;top:43%;width:205px;height:165px;
+  background:radial-gradient(ellipse at 48% 50%,rgba(190,151,204,.68) 0 13%,rgba(205,179,211,.4) 39%,rgba(205,179,211,.1) 65%,transparent 78%)!important;
+}
+.hero-watercolor .pigment-o{
+  --pigment-opacity:.34;--pigment-delay:1.3s;
+  left:33%;top:57%;width:165px;height:135px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(224,174,194,.7) 0 12%,rgba(231,188,198,.4) 40%,rgba(231,188,198,.1) 65%,transparent 78%)!important;
+}
+.hero-watercolor .pigment-p{
+  --pigment-opacity:.4;--pigment-delay:1.48s;
+  right:1%;top:15%;width:210px;height:175px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(183,160,207,.7) 0 13%,rgba(198,180,211,.42) 39%,rgba(198,180,211,.1) 65%,transparent 78%)!important;
+}
+.hero-watercolor .pigment-q{
+  --pigment-opacity:.34;--pigment-delay:1.68s;
+  right:22%;top:65%;width:155px;height:125px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(220,173,187,.68) 0 12%,rgba(230,197,199,.4) 40%,rgba(230,197,199,.1) 65%,transparent 78%)!important;
+}
+
+/* Tighten the hero-to-archive rhythm without crowding the cover or its callout. */
+.hero{
+  box-sizing:border-box!important;
+  min-height:530px!important;
+  padding:58px 10% 64px!important;
+}
+#archiv.section{padding-top:62px!important}
+@media(max-width:760px){
+  .hero{
+    min-height:0!important;
+    padding:48px 7% 56px!important;
+    gap:28px!important;
+  }
+  .hero-watercolor .pigment-n{left:-7%;top:36%;width:145px;height:125px}
+  .hero-watercolor .pigment-o{left:28%;top:60%;width:125px;height:105px}
+  .hero-watercolor .pigment-p{right:-8%;top:17%;width:150px;height:130px}
+  .hero-watercolor .pigment-q{right:12%;top:70%;width:120px;height:100px}
+  #archiv.section{padding-top:42px!important}
+}
