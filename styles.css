@@ -1494,3 +1494,36 @@
   .hero-cover{max-width:100%!important}
   .hero-cover>p{font-size:8px!important;letter-spacing:.07em!important}
 }
+
+
+/* A few extra watercolor touches fill the quieter areas without crowding
+   the hero. The lower-left bloom is intentionally the most noticeable. */
+.hero-watercolor .pigment-a{--pigment-opacity:.43!important}
+.hero-watercolor .pigment-b{--pigment-opacity:.41!important}
+.hero-watercolor .pigment-c{--pigment-opacity:.40!important}
+.hero-watercolor .pigment-d{--pigment-opacity:.42!important}
+.hero-watercolor .pigment-e{--pigment-opacity:.36!important}
+.hero-watercolor .pigment-f{--pigment-opacity:.39!important}
+.hero-watercolor .pigment-g{
+  --pigment-opacity:.31;--pigment-delay:1.95s;
+  left:-55px;bottom:-75px;width:340px;height:290px;
+  background:radial-gradient(ellipse at 48% 48%,rgba(181,153,202,.72),rgba(201,178,213,.38) 43%,transparent 74%);
+  border-radius:58% 42% 48% 52%/43% 56% 44% 57%;
+}
+.hero-watercolor .pigment-h{
+  --pigment-opacity:.27;--pigment-delay:2.18s;
+  left:48%;bottom:-125px;width:300px;height:260px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(216,171,179,.68),rgba(226,192,190,.34) 45%,transparent 74%);
+  border-radius:42% 58% 55% 45%/54% 43% 57% 46%;
+}
+.hero-watercolor .pigment-i{
+  --pigment-opacity:.25;--pigment-delay:2.4s;
+  right:8%;top:35%;width:235px;height:205px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(190,199,164,.7),rgba(204,210,185,.34) 44%,transparent 74%);
+  border-radius:55% 45% 43% 57%/46% 58% 42% 54%;
+}
+@media(max-width:760px){
+  .hero-watercolor .pigment-g{width:260px;height:225px;left:-85px;bottom:-55px}
+  .hero-watercolor .pigment-h{width:230px;height:200px;left:40%;bottom:-80px}
+  .hero-watercolor .pigment-i{width:180px;height:160px;right:-35px;top:43%}
+}
