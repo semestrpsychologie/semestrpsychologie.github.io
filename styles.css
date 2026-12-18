@@ -1203,7 +1203,7 @@
   inset:-8%;
   border-radius:0;
   background:url("assets/editorial-watercolor.svg") center center/120% 120% no-repeat;
-  filter:saturate(1.44) contrast(1.06);
+  filter:blur(14px) saturate(1.44) contrast(1.06);
   opacity:1;
   pointer-events:none;
   clip-path:polygon(
