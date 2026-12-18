@@ -960,3 +960,43 @@
   filter:saturate(1.2);
   pointer-events:none;
 }
+
+
+/* Opening sequence: editorial text glides in while the watercolor slowly appears. */
+@keyframes heroTextArrive{
+  from{opacity:0;transform:translate3d(-28px,8px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes watercolorReveal{
+  from{opacity:0}
+  to{opacity:var(--watercolor-opacity,1)}
+}
+@keyframes heroWashReveal{
+  from{opacity:0}
+  to{opacity:1}
+}
+.hero>div:first-child>*{
+  animation:heroTextArrive .85s cubic-bezier(.2,.7,.25,1) both;
+}
+.hero>div:first-child>.eyebrow{animation-delay:.08s}
+.hero>div:first-child>h1{animation-delay:.18s}
+.hero>div:first-child>.lead{animation-delay:.32s}
+.hero>div:first-child>.hero-actions{animation-delay:.46s}
+.hero-cover{
+  animation:heroTextArrive .95s cubic-bezier(.2,.7,.25,1) .28s both;
+}
+.hero::before{--watercolor-opacity:.56;animation:watercolorReveal 1.8s ease-out .12s both}
+.hero::after{--watercolor-opacity:.53;animation:watercolorReveal 2s ease-out .28s both}
+.hero>div:first-child::before{--watercolor-opacity:.48;animation:watercolorReveal 2.1s ease-out .2s both}
+.hero-cover::before{--watercolor-opacity:.34;animation:watercolorReveal 2.1s ease-out .38s both}
+.hero-cover::after{--watercolor-opacity:.43;animation:watercolorReveal 2.2s ease-out .42s both}
+.hero{animation:heroWashReveal 1.4s ease-out both}
+@media(prefers-reduced-motion:reduce){
+  .hero,.hero>div:first-child>*,.hero-cover,
+  .hero::before,.hero::after,.hero>div:first-child::before,
+  .hero-cover::before,.hero-cover::after{
+    animation:none!important;
+    opacity:initial;
+    transform:none;
+  }
+}
