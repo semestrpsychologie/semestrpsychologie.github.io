@@ -1817,3 +1817,54 @@
 @media(max-width:760px){
   .library-item .pdf-cover{--book-depth:6px;margin-right:19px}
 }
+
+
+/* Knihovnička: force the same visible 3D paperback construction on every cover. */
+.library-item > .pdf-cover{
+  position:relative!important;
+  display:block!important;
+  width:calc(100% - 13px)!important;
+  margin:12px 13px 20px 3px!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+  transform:perspective(1100px) rotateY(-12deg) rotateZ(.6deg)!important;
+  transform-style:preserve-3d!important;
+  transform-origin:center center!important;
+  filter:drop-shadow(13px 19px 13px rgba(34,20,37,.34))!important;
+}
+.library-item > .pdf-cover::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:2px!important;bottom:2px!important;left:100%!important;
+  width:7px!important;
+  background:linear-gradient(90deg,#f8f6f7 0%,#d9d2db 72%,#bdb4c0 100%)!important;
+  clip-path:polygon(0 0,100% 3%,100% 97%,0 100%)!important;
+  border-right:1px solid rgba(75,58,79,.24)!important;
+}
+.library-item > .pdf-cover::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:2px!important;right:-7px!important;bottom:-7px!important;
+  height:7px!important;
+  background:linear-gradient(180deg,#f5f2f5 0%,#d5ced7 100%)!important;
+  clip-path:polygon(0 0,100% 0,94% 100%,0 100%)!important;
+  border-bottom:1px solid rgba(75,58,79,.2)!important;
+}
+.library-item > .pdf-cover > img{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:100%!important;height:auto!important;aspect-ratio:.70!important;
+  object-fit:cover!important;border-radius:1px 2px 2px 1px!important;
+  box-shadow:inset -3px 0 5px rgba(30,18,33,.2),0 1px 2px rgba(30,18,33,.2)!important;
+}
+@media(max-width:760px){
+  .library-item > .pdf-cover{
+    width:calc(100% - 11px)!important;margin:10px 11px 18px 2px!important;
+    transform:perspective(900px) rotateY(-10deg) rotateZ(.5deg)!important;
+  }
+  .library-item > .pdf-cover::before{width:6px!important}
+  .library-item > .pdf-cover::after{right:-6px!important;bottom:-6px!important;height:6px!important}
+}
