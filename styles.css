@@ -1538,3 +1538,15 @@
   .hero{grid-template-columns:1fr!important}
   .hero-cover{max-width:100%!important}
 }
+
+
+/* Slightly larger watercolor blooms with a gentle 15% opacity lift. */
+.hero-watercolor .pigment-a{width:1.08em!important;height:1.08em!important;--pigment-opacity:.4945!important}
+.hero-watercolor .pigment-b{width:1.08em!important;height:1.08em!important;--pigment-opacity:.4715!important}
+.hero-watercolor .pigment-c{width:1.08em!important;height:1.08em!important;--pigment-opacity:.46!important}
+.hero-watercolor .pigment-d{width:1.08em!important;height:1.08em!important;--pigment-opacity:.483!important}
+.hero-watercolor .pigment-e{width:1.08em!important;height:1.08em!important;--pigment-opacity:.414!important}
+.hero-watercolor .pigment-f{width:1.08em!important;height:1.08em!important;--pigment-opacity:.4485!important}
+.hero-watercolor .pigment-g{width:280px!important;height:243px!important;--pigment-opacity:.3565!important}
+.hero-watercolor .pigment-h{width:248px!important;height:216px!important;--pigment-opacity:.3105!important}
+.hero-watercolor .pigment-i{width:194px!important;height:173px!important;--pigment-opacity:.2875!important}
