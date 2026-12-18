@@ -1790,3 +1790,13 @@
 }
 .issue-xii-cover{display:block!important;aspect-ratio:auto!important;background:transparent!important}
 .issue-xii-cover img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;box-shadow:0 12px 30px #25172a22!important}
+
+
+/* More readable body copy in the About section. */
+.about-copy p{
+  font-size:16px!important;
+  line-height:1.9!important;
+}
+@media(max-width:760px){
+  .about-copy p{font-size:14.5px!important;line-height:1.85!important}
+}
