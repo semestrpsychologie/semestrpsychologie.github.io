@@ -1540,13 +1540,18 @@
 }
 
 
-/* Slightly larger watercolor blooms with a gentle 15% opacity lift. */
-.hero-watercolor .pigment-a{width:1.08em!important;height:1.08em!important;--pigment-opacity:.4945!important}
-.hero-watercolor .pigment-b{width:1.08em!important;height:1.08em!important;--pigment-opacity:.4715!important}
-.hero-watercolor .pigment-c{width:1.08em!important;height:1.08em!important;--pigment-opacity:.46!important}
-.hero-watercolor .pigment-d{width:1.08em!important;height:1.08em!important;--pigment-opacity:.483!important}
-.hero-watercolor .pigment-e{width:1.08em!important;height:1.08em!important;--pigment-opacity:.414!important}
-.hero-watercolor .pigment-f{width:1.08em!important;height:1.08em!important;--pigment-opacity:.4485!important}
+/* Restore full watercolor bloom dimensions; modestly enlarge and enrich each wash. */
+.hero-watercolor .pigment-a{width:605px!important;height:497px!important;--pigment-opacity:.4945!important}
+.hero-watercolor .pigment-b{width:562px!important;height:486px!important;--pigment-opacity:.4715!important}
+.hero-watercolor .pigment-c{width:605px!important;height:497px!important;--pigment-opacity:.46!important}
+.hero-watercolor .pigment-d{width:583px!important;height:491px!important;--pigment-opacity:.483!important}
+.hero-watercolor .pigment-e{width:421px!important;height:378px!important;--pigment-opacity:.414!important}
+.hero-watercolor .pigment-f{width:508px!important;height:432px!important;--pigment-opacity:.4485!important}
 .hero-watercolor .pigment-g{width:280px!important;height:243px!important;--pigment-opacity:.3565!important}
 .hero-watercolor .pigment-h{width:248px!important;height:216px!important;--pigment-opacity:.3105!important}
 .hero-watercolor .pigment-i{width:194px!important;height:173px!important;--pigment-opacity:.2875!important}
+/* A tidy editorial issue label above the cover. */
+.hero-cover .cover-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;width:100%!important;margin:0 0 16px!important;padding:0 2px 10px!important;border-bottom:1px solid rgba(77,33,79,.2)!important;white-space:normal!important;letter-spacing:.08em!important;font-size:clamp(10px,.85vw,12px)!important;color:var(--p)!important}
+.hero-cover .cover-meta strong{font-weight:700!important;letter-spacing:.13em!important}
+.hero-cover .cover-meta span{margin-left:auto!important;padding:5px 10px!important;border:1px solid rgba(77,33,79,.24)!important;border-radius:999px!important;background:rgba(255,255,255,.48)!important;font-size:.88em!important;letter-spacing:.06em!important;white-space:nowrap!important}
+@media(max-width:760px){.hero-cover .cover-meta{font-size:9px!important;margin-bottom:12px!important}.hero-cover .cover-meta span{padding:4px 8px!important}}
