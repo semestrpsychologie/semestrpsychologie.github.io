@@ -1243,3 +1243,43 @@
  .hero>div:nth-of-type(2)>*,.hero>.hero-cover{animation:none!important;opacity:1!important;transform:none!important}
  .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important;transform:none!important}
 }
+
+
+/* Softer, fuller watercolor pigments with a slow breathing rhythm. */
+@keyframes semestrZenBreath{
+  0%{opacity:0;transform:scale(.82) translateY(9px)}
+  32%{opacity:var(--pigment-opacity);transform:scale(1.035) translateY(0)}
+  58%{opacity:calc(var(--pigment-opacity) * .78);transform:scale(.985) translateY(-3px)}
+  82%{opacity:var(--pigment-opacity);transform:scale(1.025) translateY(0)}
+  100%{opacity:var(--pigment-opacity);transform:scale(1) translateY(0)}
+}
+.hero-watercolor .pigment{
+  filter:blur(20px) saturate(.9)!important;
+  animation:semestrZenBreath 4.8s cubic-bezier(.33,.02,.22,1) var(--pigment-delay,0s) both!important;
+  transform-origin:center;
+}
+.pigment-a{--pigment-opacity:.39!important;--pigment-delay:.05s;width:500px!important;height:390px!important;left:-85px!important;top:-105px!important}
+.pigment-b{--pigment-opacity:.37!important;--pigment-delay:.42s;width:455px!important;height:385px!important;right:-20px!important;top:-115px!important}
+.pigment-c{--pigment-opacity:.36!important;--pigment-delay:.78s;width:490px!important;height:390px!important;left:20%!important;bottom:-195px!important}
+.pigment-d{--pigment-opacity:.38!important;--pigment-delay:1.12s;width:475px!important;height:400px!important;right:-95px!important;bottom:-95px!important}
+.pigment-e{--pigment-opacity:.32!important;--pigment-delay:1.48s;width:340px!important;height:310px!important;left:43%!important;top:22%!important}
+.pigment-f{--pigment-opacity:.34;--pigment-delay:1.82s;position:absolute;left:43%;top:-105px;width:390px;height:340px;background:radial-gradient(ellipse at 48% 52%,rgba(226,194,111,.78),rgba(226,194,111,.36) 43%,rgba(226,194,111,0) 73%);border-radius:48% 52% 62% 38%/55% 40% 60% 45%;filter:blur(23px)}
+.hero-cover{max-width:640px!important;width:100%!important}
+.hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:4%!important}
+.hero-cover>p{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap;font-size:clamp(8px,.78vw,10px);letter-spacing:.11em}
+.hero-cover .pdf-cover{width:100%;margin:0!important}
+.hero-cover .pdf-cover img{width:100%!important;height:auto!important;max-width:none!important}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr!important}
+ .hero-cover{max-width:min(100%,470px)!important}
+ .hero-cover>p{font-size:8px;letter-spacing:.09em}
+ .pigment-a{width:330px!important;height:280px!important}
+ .pigment-b{width:320px!important;height:275px!important}
+ .pigment-c{width:340px!important;height:280px!important}
+ .pigment-d{width:330px!important;height:285px!important}
+ .pigment-e{width:245px!important;height:220px!important}
+ .pigment-f{width:270px;height:250px;left:35%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important;transform:none!important}
+}
