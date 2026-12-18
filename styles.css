@@ -998,3 +998,112 @@
     animation:none!important;
   }
 }
+
+
+/* Homepage watercolor: separate, visible pigment drops that bloom in one by one. */
+@keyframes pigmentDropIn{
+  0%{opacity:0;transform:translate3d(0,12px,0) scale(.72)}
+  65%{opacity:var(--drop-opacity,.78);transform:translate3d(0,-2px,0) scale(1.035)}
+  100%{opacity:var(--drop-opacity,.78);transform:translate3d(0,0,0) scale(1)}
+}
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--paper)!important;
+}
+.hero::before,.hero::after,
+.hero>div:first-child::before,
+.hero-cover::before,.hero-cover::after{
+  pointer-events:none;
+  background-repeat:no-repeat!important;
+  mask-image:none!important;
+  filter:saturate(1.16);
+  animation:pigmentDropIn 1.65s cubic-bezier(.2,.7,.25,1) both!important;
+}
+.hero::before{
+  --drop-opacity:.82;
+  z-index:-1;
+  width:340px;height:285px;
+  left:-55px;top:-35px;
+  opacity:0;
+  transform:rotate(-13deg);
+  background:
+    radial-gradient(ellipse at 30% 34%,rgba(173,125,190,.72) 0 15%,rgba(173,125,190,.34) 31%,transparent 57%),
+    radial-gradient(ellipse at 67% 28%,rgba(216,157,184,.62) 0 13%,rgba(216,157,184,.28) 29%,transparent 54%),
+    radial-gradient(ellipse at 58% 72%,rgba(183,174,211,.62) 0 18%,rgba(183,174,211,.25) 35%,transparent 61%)!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  animation-delay:.1s!important;
+}
+.hero::after{
+  --drop-opacity:.76;
+  z-index:-1;
+  width:355px;height:300px;
+  right:-65px;bottom:-38px;
+  opacity:0;
+  transform:rotate(12deg);
+  background:
+    radial-gradient(ellipse at 36% 38%,rgba(220,151,167,.67) 0 16%,rgba(220,151,167,.3) 33%,transparent 59%),
+    radial-gradient(ellipse at 72% 54%,rgba(202,177,215,.7) 0 17%,rgba(202,177,215,.28) 34%,transparent 60%),
+    radial-gradient(ellipse at 38% 82%,rgba(222,190,150,.52) 0 12%,rgba(222,190,150,.2) 28%,transparent 53%)!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  animation-delay:.48s!important;
+}
+.hero>div:first-child::before{
+  --drop-opacity:.72;
+  z-index:-1;
+  width:290px;height:260px;
+  left:-88px;top:80px;
+  opacity:0;
+  transform:rotate(8deg);
+  background:
+    radial-gradient(ellipse at 42% 34%,rgba(192,157,207,.7) 0 16%,rgba(192,157,207,.28) 34%,transparent 61%),
+    radial-gradient(ellipse at 70% 72%,rgba(224,177,184,.58) 0 14%,rgba(224,177,184,.22) 30%,transparent 56%)!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  animation-delay:.82s!important;
+}
+.hero-cover::before{
+  --drop-opacity:.72;
+  z-index:-1;
+  width:210px;height:255px;
+  left:-70px;top:20%;
+  opacity:0;
+  transform:rotate(-10deg);
+  background:
+    radial-gradient(ellipse at 35% 35%,rgba(171,190,171,.68) 0 15%,rgba(171,190,171,.27) 32%,transparent 58%),
+    radial-gradient(ellipse at 70% 68%,rgba(196,166,213,.65) 0 17%,rgba(196,166,213,.25) 34%,transparent 60%)!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  animation-delay:1.12s!important;
+}
+.hero-cover::after{
+  --drop-opacity:.68;
+  z-index:-1;
+  width:260px;height:230px;
+  right:-75px;top:-35px;
+  opacity:0;
+  transform:rotate(14deg);
+  background:
+    radial-gradient(ellipse at 38% 40%,rgba(225,174,144,.62) 0 14%,rgba(225,174,144,.24) 31%,transparent 57%),
+    radial-gradient(ellipse at 72% 65%,rgba(191,157,204,.68) 0 17%,rgba(191,157,204,.25) 34%,transparent 60%)!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  animation-delay:1.38s!important;
+}
+@media(max-width:760px){
+  .hero::before{width:230px;height:200px;left:-65px;top:-25px}
+  .hero::after{width:245px;height:215px;right:-75px;bottom:-28px}
+  .hero>div:first-child::before{width:205px;height:190px;left:-65px;top:65px}
+  .hero-cover::before{width:150px;height:180px;left:-48px}
+  .hero-cover::after{width:175px;height:165px;right:-52px;top:-20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after,.hero>div:first-child::before,
+  .hero-cover::before,.hero-cover::after{
+    animation:none!important;
+    opacity:var(--drop-opacity,.78)!important;
+  }
+}
