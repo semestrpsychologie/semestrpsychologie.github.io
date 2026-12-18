@@ -2377,3 +2377,18 @@ nav a.contact-link:focus-visible{
     line-height:1.8!important;
   }
 }
+
+
+/* Mobile team watercolor: show the complete wash across the full stacked layout.
+   The previous auto-height crop only exposed a narrow horizontal slice on phones. */
+@media(max-width:760px){
+  #tym .team-hierarchy{
+    background-size:100% 100%!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+  }
+  #tym .team-hierarchy .team-person{
+    background:rgba(255,253,251,.16)!important;
+    background-color:rgba(255,253,251,.16)!important;
+  }
+}
