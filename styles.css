@@ -2158,78 +2158,38 @@ nav a.contact-link:focus-visible{
 }
 
 
-/* Keep the watercolor contained in the hero; create a soft, separate wash at the archive edge. */
-.hero{overflow:hidden!important;z-index:auto!important}
-.hero-watercolor{inset:0!important;overflow:hidden!important}
-.hero-watercolor::after{content:none!important;display:none!important}
-.hero-cover .cover-note{top:10%!important}
+/* One continuous watercolor field: the hero pigment itself flows into the archive.
+   The same pigment shapes extend beyond the hero and dissolve gradually into paper. */
+.hero{
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.hero-watercolor{
+  inset:0 0 auto 0!important;
+  height:calc(100% + 320px)!important;
+  overflow:visible!important;
+  -webkit-mask-image:linear-gradient(to bottom,
+    #000 0%,
+    #000 66%,
+    rgba(0,0,0,.88) 76%,
+    rgba(0,0,0,.58) 86%,
+    rgba(0,0,0,.24) 95%,
+    transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,
+    #000 0%,
+    #000 66%,
+    rgba(0,0,0,.88) 76%,
+    rgba(0,0,0,.58) 86%,
+    rgba(0,0,0,.24) 95%,
+    transparent 100%)!important;
+}
+.hero-watercolor .pigment{overflow:visible!important}
+#archiv{position:relative!important;isolation:auto!important;background:transparent!important}
+#archiv::after{content:none!important;display:none!important}
 @media(max-width:760px){
-  .hero-cover .cover-note{top:9%!important}
-}
-#archiv{position:relative!important;isolation:isolate!important}
-#archiv::after{
-  content:""!important;
-  position:absolute!important;
-  z-index:-1!important;
-  pointer-events:none!important;
-  left:0!important;right:0!important;
-  top:-125px!important;
-  height:205px!important;
-  background:
-    linear-gradient(to bottom,rgba(250,249,246,0) 0%,rgba(250,249,246,.12) 38%,var(--paper) 100%),
-    radial-gradient(ellipse at 12% 25%,rgba(190,151,204,.19) 0%,rgba(190,151,204,0) 58%),
-    radial-gradient(ellipse at 54% 5%,rgba(224,174,194,.17) 0%,rgba(224,174,194,0) 55%),
-    radial-gradient(ellipse at 88% 30%,rgba(183,160,207,.18) 0%,rgba(183,160,207,0) 58%)!important;
-  filter:blur(8px)!important;
-}
-
-
-/* Seamless hero-to-archive watercolor transition: paint the wash above the archive content. */
-#archiv{position:relative!important;isolation:isolate!important}
-#archiv::after{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:0!important;
-  pointer-events:none!important;
-  left:0!important;right:0!important;
-  top:-190px!important;
-  height:270px!important;
-  filter:none!important;
-  background:
-    linear-gradient(to bottom,rgba(250,249,246,0) 0%,rgba(250,249,246,.08) 28%,rgba(250,249,246,.48) 66%,var(--paper) 100%),
-    radial-gradient(ellipse at 9% 30%,rgba(190,151,204,.25) 0%,rgba(190,151,204,.13) 27%,transparent 60%),
-    radial-gradient(ellipse at 36% 12%,rgba(224,174,194,.22) 0%,rgba(224,174,194,.10) 34%,transparent 65%),
-    radial-gradient(ellipse at 72% 25%,rgba(183,160,207,.24) 0%,rgba(183,160,207,.10) 32%,transparent 65%),
-    radial-gradient(ellipse at 96% 42%,rgba(224,174,194,.18) 0%,transparent 56%)!important;
-}
-#archiv>.heading,#archiv>.issues-grid,#archiv>.archive-more{
-  position:relative!important;
-  z-index:1!important;
-}
-
-
-/* Real overlap element: paints after the clipped hero and before the archive. */
-.hero-archive-transition{
-  position:relative!important;
-  z-index:2!important;
-  height:230px!important;
-  margin-top:-145px!important;
-  margin-bottom:-105px!important;
-  pointer-events:none!important;
-  background:
-    linear-gradient(to bottom,rgba(250,249,246,0) 0%,rgba(250,249,246,.04) 24%,rgba(250,249,246,.35) 68%,var(--paper) 100%),
-    radial-gradient(ellipse 32% 75% at 8% 38%,rgba(190,151,204,.34) 0%,rgba(190,151,204,.19) 38%,transparent 100%),
-    radial-gradient(ellipse 35% 78% at 39% 20%,rgba(224,174,194,.29) 0%,rgba(224,174,194,.14) 42%,transparent 100%),
-    radial-gradient(ellipse 34% 78% at 72% 34%,rgba(183,160,207,.31) 0%,rgba(183,160,207,.14) 42%,transparent 100%),
-    radial-gradient(ellipse 28% 72% at 98% 43%,rgba(224,174,194,.25) 0%,transparent 100%)!important;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 18%,black 66%,transparent 100%)!important;
-  mask-image:linear-gradient(to bottom,transparent 0%,black 18%,black 66%,transparent 100%)!important;
-}
-@media(max-width:760px){
-  .hero-archive-transition{
-    height:185px!important;
-    margin-top:-95px!important;
-    margin-bottom:-90px!important;
+  .hero-watercolor{height:calc(100% + 240px)!important}
+  .hero-watercolor{
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.82) 77%,rgba(0,0,0,.48) 89%,transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.82) 77%,rgba(0,0,0,.48) 89%,transparent 100%)!important;
   }
 }
