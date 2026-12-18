@@ -2117,7 +2117,7 @@ nav a.contact-link:focus-visible{
 .hero-cover{position:relative!important;padding-top:0!important}
 .hero-cover .cover-note{
   position:absolute!important;
-  top:5%!important;
+  top:8%!important;
   left:7%!important;
   z-index:8!important;
   display:flex!important;
@@ -2147,7 +2147,7 @@ nav a.contact-link:focus-visible{
 .hero-cover .pdf-cover{position:relative!important;margin-top:0!important}
 @media(max-width:760px){
   .hero-cover .cover-note{
-    top:5%!important;
+    top:8%!important;
     left:6%!important;
     font-size:23px!important;
   }
