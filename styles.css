@@ -1527,3 +1527,14 @@
   .hero-watercolor .pigment-h{width:230px;height:200px;left:40%;bottom:-80px}
   .hero-watercolor .pigment-i{width:180px;height:160px;right:-35px;top:43%}
 }
+
+
+/* Give the homepage PNG a little more room and visual weight. */
+.hero{
+  grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)!important;
+}
+.hero-cover{max-width:1050px!important;width:100%!important}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr!important}
+  .hero-cover{max-width:100%!important}
+}
