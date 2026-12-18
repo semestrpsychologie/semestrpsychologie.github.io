@@ -1283,3 +1283,26 @@
 @media(prefers-reduced-motion:reduce){
  .hero-watercolor .pigment{animation:none!important;opacity:var(--pigment-opacity)!important;transform:none!important}
 }
+
+
+/* Match archive PDF buttons to the homepage button interaction without changing their dimensions. */
+.issue-card a.button{
+  position:relative;
+  border-radius:9px;
+  box-shadow:0 5px 0 #35163a,0 8px 17px rgba(62,25,68,.13);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1.25),box-shadow .24s ease,background-color .24s ease;
+}
+.issue-card a.button:hover,
+.issue-card a.button:focus-visible{
+  background:var(--pd);
+  transform:translateY(-4px) rotate(-1deg);
+  box-shadow:0 8px 0 #35163a,0 13px 22px rgba(62,25,68,.2);
+}
+.issue-card a.button:active{
+  transform:translateY(1px) scale(.98);
+  box-shadow:0 3px 0 #35163a,0 5px 12px rgba(62,25,68,.12);
+}
+@media(prefers-reduced-motion:reduce){
+  .issue-card a.button{transition:none!important}
+  .issue-card a.button:hover,.issue-card a.button:focus-visible,.issue-card a.button:active{transform:none!important}
+}
