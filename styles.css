@@ -1440,3 +1440,16 @@
  .issue-card a.button,.issue-card a.button::before,.issue-card a.button::after{transition:none!important}
  .issue-card a.button:hover,.issue-card a.button:focus-visible,.issue-card a.button:active{transform:none!important}
 }
+
+
+/* Remove the legacy rectangular watercolor image layer; retain only the
+   soft individual pigment blooms and make them slightly richer. */
+.hero-watercolor::before,.hero-watercolor::after{
+  content:none!important;display:none!important;background:none!important;
+}
+.hero-watercolor .pigment-a{--pigment-opacity:.39!important}
+.hero-watercolor .pigment-b{--pigment-opacity:.37!important}
+.hero-watercolor .pigment-c{--pigment-opacity:.36!important}
+.hero-watercolor .pigment-d{--pigment-opacity:.38!important}
+.hero-watercolor .pigment-e{--pigment-opacity:.32!important}
+.hero-watercolor .pigment-f{--pigment-opacity:.35!important}
