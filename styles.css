@@ -2812,3 +2812,9 @@ nav a:focus-visible{
   }
 }
 
+.role-badge.role-webmaster{
+  color:#526a9a;
+  border-color:#aab9d8;
+  background:#f1f4fb;
+}
+
