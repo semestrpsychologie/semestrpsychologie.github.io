@@ -2438,3 +2438,23 @@ nav a.contact-link:focus-visible{
     -webkit-backdrop-filter:none!important;
   }
 }
+
+
+/* Homepage cover: a restrained watercolor halo follows the transparent PNG silhouette. */
+.hero-cover .pdf-cover{
+  overflow:visible!important;
+  filter:
+    drop-shadow(0 0 5px rgba(181,151,202,.42))
+    drop-shadow(0 0 13px rgba(220,169,190,.28))
+    drop-shadow(0 9px 18px rgba(84,36,86,.16))!important;
+}
+.hero-cover .pdf-cover img{
+  box-shadow:none!important;
+}
+
+/* Give the social platform marks a little more visual weight in the contact area. */
+#kontakt .social-link svg{
+  width:33px!important;
+  height:33px!important;
+  flex:0 0 33px!important;
+}
