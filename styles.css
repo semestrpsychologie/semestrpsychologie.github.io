@@ -2714,3 +2714,25 @@ nav a.contact-link:focus-visible{
       radial-gradient(ellipse 8% 22% at 91% 35%,rgba(218,184,151,.32),transparent 100%);
   }
 }
+
+/* Let each editor card lift gently toward the visitor on hover. */
+#tym .editorial-team .team-person{
+  position:relative;
+  transform:translateY(0) scale(1);
+  transform-origin:center;
+  transition:transform 220ms cubic-bezier(.2,.75,.25,1),box-shadow 220ms ease;
+}
+#tym .editorial-team .team-person:hover{
+  z-index:2;
+  transform:translateY(-7px) scale(1.025);
+  box-shadow:0 14px 28px rgba(62,25,68,.13);
+}
+@media(hover:none){
+  #tym .editorial-team .team-person:hover{
+    transform:none;
+    box-shadow:none;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #tym .editorial-team .team-person{transition:none}
+}
