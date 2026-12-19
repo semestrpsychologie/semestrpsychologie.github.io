@@ -2795,3 +2795,20 @@ nav a:focus-visible{
 .hero-cover .cover-note span{
   font-family:var(--serif)!important;
 }
+
+/* Podcast role badge, matching the existing compact team-role palette. */
+.role-badge.role-podcast{
+  color:#76508b;
+  border-color:#c3a8d1;
+  background:#f7f1fa;
+}
+
+/* Keep paperback covers visually straight on narrow screens. */
+@media(max-width:760px){
+  .hero-cover .pdf-cover,
+  .issues-grid .issue-card .pdf-cover,
+  .library-item > .pdf-cover{
+    transform:perspective(1000px) rotateY(-5deg) rotateZ(0deg)!important;
+  }
+}
+
