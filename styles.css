@@ -2440,16 +2440,30 @@ nav a.contact-link:focus-visible{
 }
 
 
-/* Homepage cover: a restrained watercolor halo follows the transparent PNG silhouette. */
+/* Watercolor halo around the transparent homepage magazine artwork. */
 .hero-cover .pdf-cover{
+  position:relative!important;
+  isolation:isolate!important;
   overflow:visible!important;
-  filter:
-    drop-shadow(0 0 5px rgba(181,151,202,.42))
-    drop-shadow(0 0 13px rgba(220,169,190,.28))
-    drop-shadow(0 9px 18px rgba(84,36,86,.16))!important;
+  filter:none!important;
+}
+.hero-cover .pdf-cover::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-13% -11%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 38% 42%,rgba(181,151,202,.34),transparent 58%),
+    radial-gradient(ellipse at 68% 58%,rgba(220,169,190,.30),transparent 61%),
+    radial-gradient(ellipse at 50% 80%,rgba(205,181,151,.20),transparent 60%);
 }
 .hero-cover .pdf-cover img{
   box-shadow:none!important;
+  filter:
+    drop-shadow(0 2px 3px rgba(84,36,86,.12))
+    drop-shadow(0 0 7px rgba(181,151,202,.24))
+    drop-shadow(0 0 15px rgba(220,169,190,.18))!important;
 }
 
 /* Give the social platform marks a little more visual weight in the contact area. */
