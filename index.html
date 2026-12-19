@@ -2,7 +2,22 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash){window.addEventListener("pageshow",()=>requestAnimationFrame(()=>window.scrollTo(0,0)));}</script>
+<script>
+/* Fresh visits and reloads should begin at the homepage, not the browser's
+   previously restored scroll position. Explicit hash links remain untouched. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+(function () {
+  if (location.hash) return;
+  const returnToTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
+  window.addEventListener("pageshow", () => {
+    returnToTop();
+    [80, 300, 900].forEach(delay => setTimeout(returnToTop, delay));
+  });
+  document.addEventListener("DOMContentLoaded", returnToTop, { once: true });
+})();
+</script>
 <meta name="description" content="Semestr Psychologie — studentský časopis Katedry psychologie Filozofické fakulty Ostravské univerzity.">
 <title>Semestr Psychologie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
