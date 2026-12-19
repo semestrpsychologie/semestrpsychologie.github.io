@@ -2472,3 +2472,42 @@ nav a.contact-link:focus-visible{
   height:33px!important;
   flex:0 0 33px!important;
 }
+
+
+/* A gentle watercolor note for readers: the next issue is on its way. */
+.reader-announcement{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:116px;padding:20px 10%;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;background:#f7f0f5;border-bottom:1px solid #eadfea;
+}
+.announcement-message{position:relative;z-index:2}
+.announcement-kicker{display:block;margin-bottom:7px;color:#8b6b8d;font-size:8px;font-weight:700;letter-spacing:.2em}
+.announcement-message p{margin:0;color:#3e2942;font:400 clamp(20px,2.4vw,27px)/1.2 var(--serif)}
+.announcement-message p em{color:var(--p);font-weight:400}
+.announcement-subtitle{display:block;margin-top:6px;color:#776b78;font-size:10px;letter-spacing:.035em}
+.announcement-wash{position:absolute;z-index:0;top:-35px;width:260px;height:180px;border-radius:48% 52% 62% 38%;filter:blur(13px);opacity:.55;pointer-events:none;animation:wash-drift 8s ease-in-out infinite alternate}
+.wash-left{left:-35px;background:radial-gradient(ellipse at 45% 50%,rgba(190,158,207,.65),rgba(213,188,216,.25) 55%,transparent 73%)}
+.wash-right{right:-35px;background:radial-gradient(ellipse at 55% 48%,rgba(222,171,183,.6),rgba(232,202,194,.24) 55%,transparent 73%);animation-delay:-4s}
+.announcement-flower{position:absolute;z-index:1;width:75px;height:75px;opacity:.82;transform-origin:50% 70%;animation:flower-sway 5s ease-in-out infinite}
+.flower-left{left:calc(10% + 15px);bottom:5px}
+.flower-right{right:calc(10% + 15px);bottom:3px;animation-delay:-2.5s}
+.announcement-sparkle{position:absolute;z-index:1;color:#b38aaf;font-family:var(--serif);animation:sparkle-float 3.5s ease-in-out infinite}
+.sparkle-one{left:27%;top:24px;font-size:17px}
+.sparkle-two{right:27%;bottom:22px;font-size:23px;animation-delay:-1.7s}
+@keyframes flower-sway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-4px)}}
+@keyframes wash-drift{from{transform:translate3d(-7px,2px,0) scale(.96)}to{transform:translate3d(9px,-5px,0) scale(1.05)}}
+@keyframes sparkle-float{0%,100%{opacity:.45;transform:translateY(2px) rotate(0)}50%{opacity:1;transform:translateY(-5px) rotate(18deg)}}
+@media(max-width:760px){
+  .reader-announcement{min-height:108px;padding:19px 15%}
+  .announcement-message p{font-size:21px}
+  .announcement-subtitle{font-size:9px}
+  .announcement-flower{width:53px;height:53px}
+  .flower-left{left:2px;bottom:2px}
+  .flower-right{right:2px;bottom:2px}
+  .announcement-wash{width:170px;height:145px;filter:blur(10px)}
+  .sparkle-one{left:17%;top:13px}.sparkle-two{right:16%;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .announcement-flower,.announcement-wash,.announcement-sparkle{animation:none!important}
+}
