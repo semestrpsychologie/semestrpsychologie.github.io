@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Zapojte se do tvorby časopisu Semestr Psychologie.">
+<title>Piš s námi — Semestr Psychologie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=93">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span>semestr</span><b>PSYCHOLOGIE</b></a>
+  <button class="menu" aria-label="Otevřít navigaci" aria-expanded="false">☰</button>
+  <nav>
+    <a href="index.html#archiv">Archiv</a>
+    <a href="index.html#tym">Náš tým</a>
+    <a href="index.html#o-nas">O nás</a>
+    <a href="index.html#podpora">Podpořte nás</a>
+    <a class="library-nav-link" href="knihovnicka.html">Knihovnička</a>
+    <a class="contact-link" href="index.html#kontakt">Kontakt</a>
+    <a class="apply-nav-link" href="zapoj-se.html" aria-current="page">Piš s námi</a>
+  </nav>
+</header>
+<main class="writer-page">
+  <article class="writer-card">
+    <p class="eyebrow">STAŇ SE SOUČÁSTÍ REDAKCE</p>
+    <h1>Piš s <em>námi.</em></h1>
+    <div class="writer-copy">
+      <p>Jsme časopis studentů a absolventů katedry <a href="https://www.instagram.com/psychologie_ffou/" target="_blank" rel="noopener">psychologie_ffou</a> na <a href="https://www.instagram.com/ostravska_uni/" target="_blank" rel="noopener">ostravska_uni</a>. Píšeme o psychologii, životě i studiu a snažíme se přibližovat aktuální psychologická témata studentům i široké veřejnosti ✨</p>
+      <p>Nemusíš mít zkušenosti s profesionálním psaním. Důležitá je především chuť zapojit se, přicházet s nápady a tvořit společně s námi 📰</p>
+    </div>
+    <button class="writer-apply" type="button" disabled aria-disabled="true">Přihlášky zatím nejsou otevřené</button>
+    <p class="writer-status">Přihlašovací formulář zpřístupníme, až spustíme nábor. Brzy se můžeš těšit!</p>
+    <a class="writer-back" href="index.html">← Zpět na hlavní stránku</a>
+  </article>
+</main>
+<script>
+const menuButton=document.querySelector(".menu");
+const nav=document.querySelector("header nav");
+if(menuButton&&nav){
+  menuButton.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded",String(open));
+  });
+}
+</script>
+</body>
+</html>
