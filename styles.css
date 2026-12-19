@@ -2715,24 +2715,28 @@ nav a.contact-link:focus-visible{
   }
 }
 
-/* Let each editor card lift gently toward the visitor on hover. */
+/* Let leadership and editorial team cards lift gently toward the visitor on hover. */
+#tym .leadership-team .team-person,
 #tym .editorial-team .team-person{
   position:relative;
   transform:translateY(0) scale(1);
   transform-origin:center;
   transition:transform 220ms cubic-bezier(.2,.75,.25,1),box-shadow 220ms ease;
 }
+#tym .leadership-team .team-person:hover,
 #tym .editorial-team .team-person:hover{
   z-index:2;
   transform:translateY(-7px) scale(1.025);
   box-shadow:0 14px 28px rgba(62,25,68,.13);
 }
 @media(hover:none){
+  #tym .leadership-team .team-person:hover,
   #tym .editorial-team .team-person:hover{
     transform:none;
     box-shadow:none;
   }
 }
 @media(prefers-reduced-motion:reduce){
+  #tym .leadership-team .team-person,
   #tym .editorial-team .team-person{transition:none}
 }
