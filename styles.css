@@ -2511,3 +2511,45 @@ nav a.contact-link:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .announcement-flower,.announcement-wash,.announcement-sparkle{animation:none!important}
 }
+
+/* Organic watercolor edge and illustrated reading/psychology motifs for the announcement. */
+.reader-announcement{
+  min-height:132px!important;
+  padding:22px 10% 29px!important;
+  background:transparent!important;
+  border:0!important;
+}
+.announcement-paper{
+  position:absolute;z-index:0;inset:0;width:100%;height:100%;
+  overflow:visible;pointer-events:none;
+  filter:drop-shadow(0 5px 8px rgba(84,36,86,.035));
+}
+.announcement-message{z-index:3!important}
+.announcement-wash{z-index:1!important;opacity:.62!important}
+.announcement-books,.announcement-brain{
+  position:absolute;z-index:2;width:96px;height:82px;
+  overflow:visible;pointer-events:none;
+  filter:drop-shadow(0 4px 4px rgba(84,36,86,.08));
+  animation:illustration-float 5.5s ease-in-out infinite;
+}
+.announcement-books{left:calc(10% + 10px);bottom:9px;transform-origin:50% 85%}
+.announcement-brain{right:calc(10% + 10px);bottom:9px;animation-delay:-2.7s}
+.announcement-sparkle{z-index:2!important}
+@keyframes illustration-float{
+  0%,100%{translate:0 0;rotate:-1deg}
+  50%{translate:0 -5px;rotate:1.5deg}
+}
+@media(max-width:760px){
+  .reader-announcement{min-height:120px!important;padding:20px 17% 27px!important}
+  .announcement-message p{font-size:20px!important}
+  .announcement-kicker{font-size:7px}
+  .announcement-subtitle{font-size:8.5px!important}
+  .announcement-books,.announcement-brain{width:62px;height:56px;bottom:8px}
+  .announcement-books{left:0}
+  .announcement-brain{right:0}
+  .announcement-wash{width:155px;height:125px;filter:blur(10px)}
+  .sparkle-one{left:19%;top:12px}.sparkle-two{right:18%;bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .announcement-books,.announcement-brain{animation:none!important}
+}
