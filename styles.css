@@ -2818,3 +2818,33 @@ nav a:focus-visible{
   background:#f1f4fb;
 }
 
+
+
+/* Final navigation polish: make all three action buttons visually consistent. */
+nav .library-nav-link,
+nav .contact-link,
+nav .apply-nav-link,
+nav .library-nav-link:hover,
+nav .contact-link:hover,
+nav .apply-nav-link:hover,
+nav .library-nav-link:focus-visible,
+nav .contact-link:focus-visible,
+nav .apply-nav-link:focus-visible{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:13px 17px!important;border:1px solid var(--p)!important;border-radius:8px!important;
+  background:var(--p)!important;color:#fff!important;font-size:11px!important;
+  font-weight:700!important;line-height:1.2!important;white-space:nowrap!important;
+  transform:none!important;
+}
+nav .library-nav-link:hover,nav .contact-link:hover,nav .apply-nav-link:hover{
+  background:var(--pd)!important;border-color:var(--pd)!important;color:#fff!important;
+}
+.hero-cover .cover-note span{font-size:clamp(20px,2vw,25px)!important}
+@media(max-width:760px){
+  nav .library-nav-link,nav .contact-link,nav .apply-nav-link,
+  nav .library-nav-link:hover,nav .contact-link:hover,nav .apply-nav-link:hover{
+    display:inline-flex!important;padding:11px 14px!important;border:1px solid var(--p)!important;
+    border-radius:8px!important;background:var(--p)!important;color:#fff!important;
+  }
+  .hero-cover .cover-note span{font-size:21px!important}
+}
