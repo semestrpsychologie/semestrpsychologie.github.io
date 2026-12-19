@@ -2771,41 +2771,58 @@ nav .apply-nav-link:focus-visible{outline:2px solid var(--p);outline-offset:3px}
 }
 
 
-/* Watercolor paper wash for the writer recruitment page. */
+/* Organic watercolor blooms for the writer recruitment page, matching the homepage. */
+.writer-page{
+  isolation:isolate;
+}
 .writer-page::before,
 .writer-page::after{
   content:"";
   position:absolute;
-  pointer-events:none;
+  z-index:0;
   display:block;
+  pointer-events:none;
   mix-blend-mode:multiply;
+  filter:blur(7px) saturate(1.08);
+  -webkit-filter:blur(7px) saturate(1.08);
 }
 .writer-page::before{
-  inset:2% 4% 5%;
-  opacity:.82;
+  left:2%;
+  top:5%;
+  width:96%;
+  height:90%;
+  opacity:.72;
   background:
-    radial-gradient(ellipse 22% 26% at 12% 18%,rgba(179,151,204,.42),transparent 100%),
-    radial-gradient(ellipse 18% 23% at 42% 8%,rgba(222,171,190,.34),transparent 100%),
-    radial-gradient(ellipse 24% 29% at 83% 19%,rgba(177,194,167,.36),transparent 100%),
-    radial-gradient(ellipse 20% 25% at 18% 78%,rgba(222,171,190,.34),transparent 100%),
-    radial-gradient(ellipse 25% 28% at 75% 82%,rgba(190,159,207,.38),transparent 100%),
-    radial-gradient(ellipse 13% 18% at 52% 56%,rgba(218,185,151,.24),transparent 100%);
+    radial-gradient(ellipse 13% 17% at 12% 18%,rgba(179,151,204,.48),transparent 100%),
+    radial-gradient(ellipse 10% 14% at 39% 10%,rgba(222,171,190,.4),transparent 100%),
+    radial-gradient(ellipse 12% 16% at 76% 23%,rgba(177,194,167,.4),transparent 100%),
+    radial-gradient(ellipse 9% 12% at 22% 55%,rgba(222,171,190,.4),transparent 100%),
+    radial-gradient(ellipse 14% 17% at 58% 64%,rgba(190,159,207,.4),transparent 100%),
+    radial-gradient(ellipse 8% 11% at 88% 78%,rgba(218,185,151,.38),transparent 100%),
+    radial-gradient(ellipse 11% 15% at 8% 86%,rgba(190,157,207,.38),transparent 100%),
+    radial-gradient(ellipse 12% 16% at 92% 9%,rgba(224,171,190,.36),transparent 100%);
+  clip-path:polygon(2% 14%,8% 8%,13% 11%,19% 3%,27% 8%,34% 2%,43% 7%,51% 1%,60% 7%,68% 3%,76% 10%,84% 5%,92% 12%,98% 9%,96% 23%,100% 32%,96% 43%,99% 53%,93% 63%,97% 74%,89% 82%,91% 94%,79% 91%,70% 98%,60% 92%,49% 99%,39% 93%,29% 98%,20% 91%,10% 96%,7% 84%,1% 78%,5% 65%,0 55%,5% 43%,1% 31%);
 }
 .writer-page::after{
-  inset:8% 10% 10%;
-  opacity:.7;
+  left:5%;
+  bottom:4%;
+  width:90%;
+  height:42%;
+  opacity:.68;
   background:
-    radial-gradient(ellipse 12% 18% at 6% 48%,rgba(218,184,151,.34),transparent 100%),
-    radial-gradient(ellipse 14% 20% at 94% 52%,rgba(190,159,207,.34),transparent 100%),
-    radial-gradient(ellipse 17% 22% at 35% 94%,rgba(178,194,168,.32),transparent 100%),
-    radial-gradient(ellipse 15% 19% at 65% 3%,rgba(224,171,190,.3),transparent 100%);
+    radial-gradient(ellipse 10% 25% at 8% 55%,rgba(190,157,207,.42),transparent 100%),
+    radial-gradient(ellipse 8% 19% at 31% 24%,rgba(224,171,190,.4),transparent 100%),
+    radial-gradient(ellipse 11% 27% at 55% 72%,rgba(178,194,168,.4),transparent 100%),
+    radial-gradient(ellipse 7% 18% at 83% 35%,rgba(218,184,151,.38),transparent 100%),
+    radial-gradient(ellipse 13% 20% at 95% 82%,rgba(190,159,207,.38),transparent 100%);
+  clip-path:polygon(0 26%,8% 16%,17% 21%,25% 7%,36% 15%,45% 3%,55% 13%,66% 4%,76% 16%,87% 8%,96% 22%,100% 39%,95% 54%,99% 69%,88% 78%,81% 96%,69% 86%,58% 100%,46% 88%,35% 97%,25% 83%,13% 94%,9% 76%,1% 68%,5% 49%);
 }
 .writer-card{
   background:rgba(250,249,246,.72);
   border:1px solid rgba(255,255,255,.62);
 }
 @media(max-width:760px){
-  .writer-page::before{inset:1% 0 3%;opacity:.68}
-  .writer-page::after{inset:5% 2% 7%;opacity:.58}
+  .writer-page::before{left:0;top:3%;width:100%;height:94%;opacity:.64}
+  .writer-page::after{left:1%;bottom:3%;width:98%;height:30%;opacity:.58}
   .writer-card{background:rgba(250,249,246,.76)}
 }
