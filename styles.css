@@ -2654,3 +2654,63 @@ nav a.contact-link:focus-visible{
 @media(max-width:760px){
   .reader-announcement .announcement-emoji{font-size:27px!important}
 }
+
+
+/* Small watercolor blooms fill the quieter spaces around the hero copy and buttons.
+   They sit behind the text, with soft edges and low opacity to preserve readability. */
+.hero-watercolor::before,
+.hero-watercolor::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  display:block;
+  pointer-events:none;
+  filter:blur(7px) saturate(1.08);
+  -webkit-filter:blur(7px) saturate(1.08);
+  mix-blend-mode:multiply;
+}
+.hero-watercolor::before{
+  left:1%;
+  top:25%;
+  width:51%;
+  height:48%;
+  opacity:.72;
+  background:
+    radial-gradient(ellipse 13% 17% at 12% 18%,rgba(179,151,204,.42),transparent 100%),
+    radial-gradient(ellipse 10% 14% at 39% 10%,rgba(222,171,190,.34),transparent 100%),
+    radial-gradient(ellipse 12% 16% at 76% 23%,rgba(177,194,167,.34),transparent 100%),
+    radial-gradient(ellipse 9% 12% at 22% 55%,rgba(222,171,190,.35),transparent 100%),
+    radial-gradient(ellipse 14% 17% at 58% 64%,rgba(190,159,207,.34),transparent 100%),
+    radial-gradient(ellipse 8% 11% at 88% 78%,rgba(218,185,151,.32),transparent 100%);
+}
+.hero-watercolor::after{
+  left:4%;
+  bottom:2%;
+  width:48%;
+  height:27%;
+  opacity:.76;
+  background:
+    radial-gradient(ellipse 10% 25% at 8% 55%,rgba(190,157,207,.4),transparent 100%),
+    radial-gradient(ellipse 8% 19% at 31% 24%,rgba(224,171,190,.38),transparent 100%),
+    radial-gradient(ellipse 11% 27% at 55% 72%,rgba(178,194,168,.38),transparent 100%),
+    radial-gradient(ellipse 7% 18% at 83% 35%,rgba(218,184,151,.35),transparent 100%);
+}
+@media(max-width:760px){
+  .hero-watercolor::before{
+    left:0;top:24%;width:91%;height:34%;opacity:.58;
+    background:
+      radial-gradient(ellipse 15% 19% at 8% 17%,rgba(179,151,204,.38),transparent 100%),
+      radial-gradient(ellipse 12% 17% at 43% 9%,rgba(222,171,190,.32),transparent 100%),
+      radial-gradient(ellipse 15% 20% at 84% 31%,rgba(177,194,167,.32),transparent 100%),
+      radial-gradient(ellipse 11% 15% at 25% 72%,rgba(222,171,190,.32),transparent 100%),
+      radial-gradient(ellipse 14% 18% at 69% 81%,rgba(190,159,207,.32),transparent 100%);
+  }
+  .hero-watercolor::after{
+    left:1%;bottom:17%;width:91%;height:17%;opacity:.62;
+    background:
+      radial-gradient(ellipse 10% 28% at 7% 55%,rgba(190,157,207,.38),transparent 100%),
+      radial-gradient(ellipse 9% 25% at 34% 30%,rgba(224,171,190,.34),transparent 100%),
+      radial-gradient(ellipse 12% 31% at 63% 70%,rgba(178,194,168,.35),transparent 100%),
+      radial-gradient(ellipse 8% 22% at 91% 35%,rgba(218,184,151,.32),transparent 100%);
+  }
+}
