@@ -2553,3 +2553,81 @@ nav a.contact-link:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .announcement-books,.announcement-brain{animation:none!important}
 }
+
+
+/* Minimal reader announcement: native emoji flanking one soft watercolor bloom. */
+.reader-announcement{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(14px,3vw,34px)!important;
+  min-height:104px!important;
+  padding:22px 18px!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.reader-announcement::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:50%;top:50%;
+  width:min(610px,82%);
+  height:104px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  opacity:.78;
+  background:
+    radial-gradient(ellipse at 30% 48%,rgba(185,158,207,.48),transparent 48%),
+    radial-gradient(ellipse at 54% 42%,rgba(222,174,190,.48),transparent 53%),
+    radial-gradient(ellipse at 72% 58%,rgba(215,190,157,.35),transparent 48%),
+    radial-gradient(ellipse at 45% 72%,rgba(174,194,174,.30),transparent 45%);
+  clip-path:polygon(2% 48%,7% 29%,16% 25%,20% 12%,31% 19%,39% 7%,49% 18%,60% 8%,68% 21%,80% 16%,86% 30%,97% 36%,93% 54%,99% 69%,87% 76%,79% 91%,66% 82%,56% 96%,45% 84%,33% 94%,24% 79%,11% 84%,8% 67%,0 61%);
+  animation:announcement-pigment 9s ease-in-out infinite alternate;
+}
+.reader-announcement .announcement-message{
+  position:relative!important;
+  z-index:1!important;
+  margin:0!important;
+}
+.reader-announcement .announcement-message p{
+  margin:0!important;
+  color:#3e2942!important;
+  font:400 clamp(20px,2.4vw,27px)/1.25 var(--serif)!important;
+  text-align:center!important;
+}
+.reader-announcement .announcement-message p em{
+  color:var(--p)!important;
+  font-weight:400!important;
+}
+.announcement-emoji{
+  position:relative;
+  z-index:1;
+  display:inline-block;
+  flex:0 0 auto;
+  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-size:clamp(29px,3.2vw,39px);
+  line-height:1;
+  animation:announcement-emoji-float 5s ease-in-out infinite;
+}
+.announcement-brain{animation-delay:-2.5s}
+@keyframes announcement-pigment{
+  from{transform:translate(-50%,-50%) rotate(-1deg) scale(.98)}
+  to{transform:translate(-50%,-50%) rotate(1deg) scale(1.025)}
+}
+@keyframes announcement-emoji-float{
+  0%,100%{translate:0 0;rotate:-3deg}
+  50%{translate:0 -4px;rotate:3deg}
+}
+@media(max-width:760px){
+  .reader-announcement{min-height:88px!important;gap:12px!important;padding:18px 12px!important}
+  .reader-announcement::before{width:94%;height:84px}
+  .reader-announcement .announcement-message p{font-size:clamp(17px,4.4vw,21px)!important}
+  .announcement-emoji{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reader-announcement::before,.announcement-emoji{animation:none!important}
+}
