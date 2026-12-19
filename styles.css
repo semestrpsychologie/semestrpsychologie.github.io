@@ -2740,3 +2740,32 @@ nav a.contact-link:focus-visible{
   #tym .leadership-team .team-person,
   #tym .editorial-team .team-person{transition:none}
 }
+
+
+/* Writer recruitment entry point */
+nav .apply-nav-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 17px;border-radius:7px;
+  background:#e9d9e8;color:var(--pd);
+  font-size:11px;font-weight:700;white-space:nowrap;
+  transition:background .2s ease,transform .2s ease;
+}
+nav .apply-nav-link:hover{background:#dfc9df;color:var(--pd);transform:translateY(-2px)}
+nav .apply-nav-link:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+.writer-page{min-height:calc(100vh - 100px);padding:100px 8%;display:grid;place-items:center;position:relative;overflow:hidden}
+.writer-card{width:min(760px,100%);padding:clamp(32px,6vw,68px);background:#f0edf0;position:relative;z-index:1}
+.writer-card .eyebrow{color:var(--p)}
+.writer-card h1{font:400 clamp(43px,6vw,70px)/1.02 var(--serif);letter-spacing:-.035em;margin:0 0 28px}
+.writer-card h1 em{color:var(--p);font-weight:400}
+.writer-card .writer-copy{font-size:15px;line-height:2;color:#625b63;max-width:620px}
+.writer-card .writer-copy p{margin:0 0 20px}
+.writer-card .writer-copy a{color:var(--p);text-decoration-color:#c5a9c5;text-underline-offset:3px}
+.writer-apply{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:16px 22px;border:0;border-radius:8px;background:#d8d1d8;color:#777078;font:700 11px var(--sans);letter-spacing:.04em;cursor:not-allowed}
+.writer-status{margin:13px 0 0;color:#777078;font-size:11px;line-height:1.7}
+.writer-back{display:inline-block;margin-top:30px;color:var(--p);font-size:11px;font-weight:700;text-decoration:none}
+.writer-back:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+  nav .apply-nav-link{padding:12px 15px}
+  .writer-page{min-height:calc(100vh - 78px);padding:65px 7%}
+  .writer-card .writer-copy{font-size:13px}
+}
