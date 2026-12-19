@@ -2631,3 +2631,26 @@ nav a.contact-link:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .reader-announcement::before,.announcement-emoji{animation:none!important}
 }
+
+
+/* Keep the two native emoji inline beside the message; override legacy SVG
+   illustration positioning so no old floating book/brain artwork can reappear. */
+.reader-announcement .announcement-emoji{
+  position:relative!important;
+  display:inline-block!important;
+  inset:auto!important;
+  width:auto!important;
+  height:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  flex:0 0 auto!important;
+  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;
+  font-size:clamp(29px,3.2vw,39px)!important;
+  line-height:1!important;
+  filter:none!important;
+  animation:announcement-emoji-float 5s ease-in-out infinite!important;
+}
+.reader-announcement .announcement-brain{animation-delay:-2.5s!important}
+@media(max-width:760px){
+  .reader-announcement .announcement-emoji{font-size:27px!important}
+}
