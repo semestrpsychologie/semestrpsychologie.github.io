@@ -2779,3 +2779,14 @@ nav .apply-nav-link:focus-visible{outline:2px solid var(--p);outline-offset:3px}
   .writer-page>.hero-watercolor{height:100%!important}
   .writer-page>.writer-card{background:rgba(250,249,246,.78)}
 }
+
+
+/* Keep hover feedback inside the original hit area.
+   Moving/rotating a button while the pointer is on its edge can make :hover
+   toggle repeatedly as the element moves out from under the pointer. */
+a.button:hover,
+a.button:focus-visible,
+nav a:hover,
+nav a:focus-visible{
+  transform:none!important;
+}
