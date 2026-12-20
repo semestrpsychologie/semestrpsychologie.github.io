@@ -2852,3 +2852,34 @@ nav .library-nav-link:hover,nav .contact-link:hover,nav .apply-nav-link:hover{
 
 /* Match the recruitment text panel to the rounded editorial-team cards. */
 .writer-page>.writer-card{border-radius:8px;overflow:hidden}
+
+
+/* Tighten the first two archive cards: keep the cover wrapper fitted to the
+   actual artwork instead of leaving an oversized book-shaped gap beneath it. */
+#archiv .issues-grid>.issue-card:nth-child(-n+2){
+  align-items:start!important;
+}
+#archiv .issues-grid>.issue-card:nth-child(-n+2)>.issue-image{
+  display:block!important;
+  align-self:start!important;
+  height:max-content!important;
+  min-height:0!important;
+  margin:0 12px 0 0!important;
+  padding:0!important;
+  line-height:0!important;
+}
+#archiv .issues-grid>.issue-card:nth-child(-n+2)>.issue-image>img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  vertical-align:top!important;
+}
+@media(max-width:760px){
+  #archiv .issues-grid>.issue-card:nth-child(-n+2)>.issue-image{
+    margin:0 8px 0 0!important;
+  }
+}
