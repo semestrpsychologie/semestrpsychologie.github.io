@@ -2848,3 +2848,7 @@ nav .library-nav-link:hover,nav .contact-link:hover,nav .apply-nav-link:hover{
   }
   .hero-cover .cover-note span{font-size:21px!important}
 }
+
+
+/* Match the recruitment text panel to the rounded editorial-team cards. */
+.writer-page>.writer-card{border-radius:8px;overflow:hidden}
