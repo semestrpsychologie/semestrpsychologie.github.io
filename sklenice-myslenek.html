@@ -17,7 +17,7 @@
 .jar-stage{display:grid;grid-template-columns:1fr minmax(280px,420px) 1fr;gap:25px;align-items:center;max-width:900px;margin:0 auto}
 .jar-side-note{font:italic 19px/1.5 var(--serif);color:#887b88;max-width:180px}
 .jar-side-note.right{justify-self:end;text-align:right}
-.jar-wrap{position:relative;width:min(100%,390px);margin:0 auto;cursor:pointer;transition:transform .35s ease;filter:drop-shadow(0 18px 20px rgba(62,25,68,.10))}
+.jar-wrap{position:relative;width:min(100%,420px);margin:0 auto;cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 20px 24px rgba(62,25,68,.09))}
 .jar-wrap:hover{transform:translateY(-5px) rotate(-1deg)}
 .jar-wrap:focus-visible{outline:3px solid #b88ab7;outline-offset:8px;border-radius:35%}
 .jar-svg{display:block;width:100%;height:auto;overflow:visible}
@@ -26,7 +26,7 @@
 .jar-cta{text-align:center;margin-top:8px}
 .jar-cta .button{border-radius:7px;padding:17px 25px;cursor:pointer;border:0;font:700 10px var(--sans);letter-spacing:.06em}
 .jar-hint{margin:13px 0 0;color:#9a8f99;font-size:9px;letter-spacing:.08em}
-.jar-quote-card{max-width:620px;min-height:155px;margin:36px auto 0;padding:31px 38px;background:#f1eaf0;border:1px solid #e6d9e6;border-radius:3px;position:relative;text-align:center;box-shadow:0 12px 30px rgba(62,25,68,.05)}
+.jar-quote-card{max-width:620px;min-height:155px;margin:36px auto 0;padding:31px 38px;background:#f7f1f5;border:1px solid #e8dce7;border-radius:8px;position:relative;text-align:center;box-shadow:0 12px 30px rgba(62,25,68,.05)}
 .jar-quote-card:before,.jar-quote-card:after{content:"";position:absolute;width:55px;height:55px;border:1px solid #d8c6d9;opacity:.65}
 .jar-quote-card:before{top:9px;left:9px;border-right:0;border-bottom:0}
 .jar-quote-card:after{right:9px;bottom:9px;border-left:0;border-top:0}
@@ -46,37 +46,66 @@
 <p class="jar-side-note">„Ne všechno, co stojí za přemýšlení, potřebuje okamžitou odpověď.“</p>
 <div>
 <div class="jar-wrap" id="jar" role="button" tabindex="0" aria-label="Vytáhnout náhodnou myšlenku ze sklenice">
-<svg class="jar-svg" viewBox="0 0 400 430" role="img" aria-label="Ilustrace sklenice plné barevných papírků s myšlenkami">
+<svg class="jar-svg" viewBox="0 0 440 470" role="img" aria-label="Ručně ilustrovaná sklenice plná barevných lístečků s myšlenkami">
 <defs>
- <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".76"/><stop offset=".48" stop-color="#e9dce9" stop-opacity=".35"/><stop offset="1" stop-color="#cbb4d0" stop-opacity=".45"/></linearGradient>
- <linearGradient id="jarbase" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#b99abb" stop-opacity=".23"/></linearGradient>
- <clipPath id="jarclip"><path d="M92 115 Q92 94 115 94 H285 Q308 94 308 115 L326 340 Q328 380 288 385 H112 Q72 380 74 340Z"/></clipPath>
+ <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".42" stop-color="#f6eaf2" stop-opacity=".25"/><stop offset="1" stop-color="#c9b0d0" stop-opacity=".4"/></linearGradient>
+ <linearGradient id="jarGlassSide" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".52"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#b99abe" stop-opacity=".22"/></linearGradient>
+ <linearGradient id="jarLid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9d8e8"/><stop offset="1" stop-color="#c6a9c8"/></linearGradient>
+ <filter id="jarShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+ <clipPath id="jarInside"><path d="M105 139 Q105 119 128 119 H312 Q335 119 335 143 L350 369 Q353 411 309 414 H131 Q87 411 90 369Z"/></clipPath>
 </defs>
-<ellipse cx="200" cy="394" rx="133" ry="17" fill="#6b4c70" opacity=".10"/>
-<g clip-path="url(#jarclip)">
- <rect x="70" y="95" width="260" height="300" fill="url(#jarbase)"/>
- <g opacity=".95">
-  <path d="M91 319l83-19 10 51-82 18z" fill="#e9c8d8"/><path d="M184 337l92-26 13 48-91 24z" fill="#d8cde9"/>
-  <path d="M105 265l72-15 12 48-74 17z" fill="#f2dfad"/><path d="M194 280l95-17 8 47-95 18z" fill="#c6d9ce"/>
-  <path d="M84 215l82-19 12 47-82 20z" fill="#d9c9e8"/><path d="M180 224l101-21 11 48-101 22z" fill="#f0d0c4"/>
-  <path d="M107 163l85-16 9 44-85 18z" fill="#e8d8a9"/><path d="M208 165l79-14 8 43-80 17z" fill="#d0dfd7"/>
-  <path d="M140 112l76-10 8 39-77 12z" fill="#e8cadd"/>
+<!-- soft watercolor atmosphere -->
+<path d="M49 246q-15-45 19-74 26-23 56-8 22-43 69-37 34-36 74-11 47-20 73 18 42 3 49 43 32 28 8 64 18 40-17 64-7 38-52 36-26 27-60 9-35 30-67 4-45 22-68-10-49 14-67-26-40-8-35-43-32-31-5-60z" fill="#eadce9" opacity=".38"/>
+<ellipse cx="220" cy="428" rx="131" ry="17" fill="#65476b" opacity=".12" filter="url(#jarShadow)"/>
+<!-- scattered little stars -->
+<g fill="#c49bc2" opacity=".8"><path d="M61 159l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M374 205l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="75" cy="330" r="3"/><circle cx="367" cy="333" r="4"/></g>
+<!-- jar body and contents -->
+<g clip-path="url(#jarInside)">
+ <path d="M83 250q48-24 92-5 53-30 101-3 47-19 88 8v180H76z" fill="#e9dce9" opacity=".38"/>
+ <!-- folded notes, varied angles -->
+ <g stroke-linejoin="round" stroke-width="1.7">
+  <path d="M102 323l78-15 18 68-79 18z" fill="#e9cbd8" stroke="#cdaebe"/>
+  <path d="M197 345l91-25 22 68-91 27z" fill="#d8d2e9" stroke="#b8afd0"/>
+  <path d="M273 294l62-13 18 62-64 14z" fill="#f1dfb6" stroke="#d7c69d"/>
+  <path d="M92 251l79-22 20 64-80 23z" fill="#f2dfb9" stroke="#d9c99e"/>
+  <path d="M184 277l94-20 16 66-95 22z" fill="#d1e0d4" stroke="#b0c7b6"/>
+  <path d="M281 224l62-12 15 57-63 15z" fill="#e8c9d8" stroke="#cbaabd"/>
+  <path d="M118 183l78-16 17 61-79 18z" fill="#d9d0e9" stroke="#b9afd0"/>
+  <path d="M213 190l93-18 17 65-94 19z" fill="#f0d2c4" stroke="#d7b4a8"/>
+  <path d="M160 132l76-10 13 48-77 14z" fill="#f2e2bd" stroke="#d9c99e"/>
  </g>
- <path d="M89 122q7-15 19-16" fill="none" stroke="#fff" stroke-width="8" opacity=".35" stroke-linecap="round"/>
+ <!-- hand-drawn lines on the notes -->
+ <g fill="none" stroke="#9e879d" stroke-width="2" opacity=".45" stroke-linecap="round">
+  <path d="M119 338l46-9m-41 22 54-11m-49 23 32-7"/>
+  <path d="M211 359l54-15m-49 29 60-16m-45 28 35-10"/>
+  <path d="M107 265l50-14m-44 28 56-15"/>
+  <path d="M200 292l61-13m-56 27 48-11"/>
+  <path d="M133 199l49-10m-44 25 36-8"/>
+ </g>
+ <!-- a little pressed flower tucked between notes -->
+ <g transform="translate(306 353)" opacity=".8"><path d="M0 0q-15-17-4-23 13-5 12 13 10-20 19-11 7 11-11 21 21-4 19 8-3 12-22 3-5 18-16 14-10-5 3-25-18 12-23 1-3-10 23-1z" fill="#c995b7"/><circle cx="1" cy="1" r="5" fill="#e9d39f"/><path d="M2 7q-8 16-2 27" fill="none" stroke="#91a88f" stroke-width="2"/></g>
 </g>
-<path d="M92 115 Q92 94 115 94 H285 Q308 94 308 115 L326 340 Q328 380 288 385 H112 Q72 380 74 340Z" fill="url(#glass)" stroke="#b99fbd" stroke-width="4"/>
-<path d="M105 119 Q105 109 118 109 H282 Q295 109 295 121 L311 337 Q313 365 284 369 H116 Q87 365 89 337Z" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
-<path d="M110 85 Q110 72 126 72 H274 Q290 72 290 85 V103 H110Z" fill="#c5a7c8" stroke="#9d7ca2" stroke-width="4"/>
-<path d="M117 76h166" stroke="#f8eff8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-<path d="M93 146q-8 88-3 171" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55" fill="none"/>
-<path d="M307 163q8 80 7 125" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45" fill="none"/>
-<g id="floatingSlip" class="jar-slip">
- <path d="M115 183l166-21 17 102-166 21z" fill="#f8f0d9" stroke="#d7c6a9" stroke-width="2"/>
- <path d="M130 202l123-15M134 217l108-13M138 232l83-10" stroke="#bba9a4" stroke-width="2" opacity=".5" stroke-linecap="round"/>
- <path d="M280 162l18 102" stroke="#fff" stroke-width="3" opacity=".6"/>
-</g>
-<path d="M112 386q88 18 176 0" fill="none" stroke="#fff" stroke-width="4" opacity=".65"/>
-<g fill="#b68bb8" opacity=".65"><circle cx="55" cy="174" r="4"/><circle cx="340" cy="235" r="5"/><circle cx="64" cy="300" r="3"/><circle cx="333" cy="130" r="3"/></g>
+<!-- glass silhouette -->
+<path d="M105 143Q105 119 129 119H311Q335 119 335 143L350 369Q353 411 309 414H131Q87 411 90 369Z" fill="url(#jarGlass)" stroke="#ad91b1" stroke-width="3.5"/>
+<path d="M111 148Q112 129 132 129H308Q328 129 329 149L343 367Q346 400 307 402H133Q94 400 97 367Z" fill="url(#jarGlassSide)" stroke="#fff" stroke-width="2" opacity=".9"/>
+<path d="M116 157q-12 96-5 205" fill="none" stroke="#fff" stroke-width="8" opacity=".7" stroke-linecap="round"/>
+<path d="M323 177q12 83 11 145" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+<path d="M117 385q95 19 206 0" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
+<!-- lid -->
+<path d="M116 112q0-20 21-20h166q21 0 21 20v17H116z" fill="url(#jarLid)" stroke="#a988ae" stroke-width="3"/>
+<path d="M124 99q0-13 15-13h146q15 0 15 13" fill="none" stroke="#f8eff7" stroke-width="4" stroke-linecap="round"/>
+<path d="M117 118h206" stroke="#fff" stroke-width="3" opacity=".65"/>
+<!-- soft fabric bow -->
+<path d="M220 91q-31-28-55-12-17 12 1 27 17 9 54-7-13 27 6 31 18 2 10-31 34 19 50 3 14-17-6-25-19-6-39 14z" fill="#d8bdd7" stroke="#b18eb4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="220" cy="99" r="9" fill="#c49fc5" stroke="#a982ad" stroke-width="2"/>
+<path d="M174 82q-6 10 5 17m83-16q9 7 0 16" fill="none" stroke="#f7eaf5" stroke-width="2" stroke-linecap="round"/>
+<!-- front label -->
+<path d="M145 298q73-13 145 0l-2 53q-70 13-140 0z" fill="#fbf5ef" fill-opacity=".88" stroke="#d9c7d7" stroke-width="1.5"/>
+<path d="M158 311q58-9 118 0" fill="none" stroke="#d9c7d7" stroke-width="1"/>
+<text x="218" y="329" text-anchor="middle" fill="#826985" font-family="Georgia,serif" font-size="15" font-style="italic">malé myšlenky</text>
+<path d="M177 338q41 6 82 0" fill="none" stroke="#d8c5d6" stroke-width="1"/>
+<!-- glass sparkle marks -->
+<g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M83 210l0 13m-6-6h12"/><path d="M356 264l0 11m-5-5h10"/><path d="M365 155l0 7m-3-3h6"/></g>
 </svg>
 </div>
 <div class="jar-cta"><button class="button" id="drawButton" type="button">VYTÁHNOUT MYŠLENKU</button><p class="jar-hint">KLIKNĚTE NA SKLENICI NEBO TLAČÍTKO</p></div>
