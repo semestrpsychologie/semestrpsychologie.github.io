@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sklenice myšlenek — malý prostor pro náhodné myšlenky, které stojí za to si na chvíli nechat.">
+<title>Sklenice myšlenek · Semestr Psychologie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=96">
+<style>
+.jar-page{max-width:1180px;margin:0 auto;padding:76px 7% 105px;min-height:calc(100vh - 190px)}
+.jar-intro{text-align:center;max-width:690px;margin:0 auto 34px}
+.jar-intro .eyebrow{margin-bottom:17px}
+.jar-intro h1{font:400 clamp(48px,7vw,78px)/.98 var(--serif);letter-spacing:-.035em;margin:0 0 18px}
+.jar-intro h1 em{color:var(--p)}
+.jar-intro>p:last-child{font-size:13px;line-height:1.9;color:var(--muted);max-width:540px;margin:0 auto}
+.jar-stage{display:grid;grid-template-columns:1fr minmax(280px,420px) 1fr;gap:25px;align-items:center;max-width:900px;margin:0 auto}
+.jar-side-note{font:italic 19px/1.5 var(--serif);color:#887b88;max-width:180px}
+.jar-side-note.right{justify-self:end;text-align:right}
+.jar-wrap{position:relative;width:min(100%,390px);margin:0 auto;cursor:pointer;transition:transform .35s ease;filter:drop-shadow(0 18px 20px rgba(62,25,68,.10))}
+.jar-wrap:hover{transform:translateY(-5px) rotate(-1deg)}
+.jar-wrap:focus-visible{outline:3px solid #b88ab7;outline-offset:8px;border-radius:35%}
+.jar-svg{display:block;width:100%;height:auto;overflow:visible}
+.jar-slip{transform-origin:center;animation:slip-in .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slip-in{0%{opacity:0;transform:translateY(25px) rotate(5deg) scale(.94)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.jar-cta{text-align:center;margin-top:8px}
+.jar-cta .button{border-radius:7px;padding:17px 25px;cursor:pointer;border:0;font:700 10px var(--sans);letter-spacing:.06em}
+.jar-hint{margin:13px 0 0;color:#9a8f99;font-size:9px;letter-spacing:.08em}
+.jar-quote-card{max-width:620px;min-height:155px;margin:36px auto 0;padding:31px 38px;background:#f1eaf0;border:1px solid #e6d9e6;border-radius:3px;position:relative;text-align:center;box-shadow:0 12px 30px rgba(62,25,68,.05)}
+.jar-quote-card:before,.jar-quote-card:after{content:"";position:absolute;width:55px;height:55px;border:1px solid #d8c6d9;opacity:.65}
+.jar-quote-card:before{top:9px;left:9px;border-right:0;border-bottom:0}
+.jar-quote-card:after{right:9px;bottom:9px;border-left:0;border-top:0}
+.quote-mark{font:38px/1 var(--serif);color:#b48bb4;margin:0 0 8px}
+#quoteText{font:400 clamp(22px,3vw,30px)/1.35 var(--serif);color:#382d39;margin:0 auto 13px;max-width:520px}
+#quoteCredit{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#8e748f}
+.jar-bottom-note{text-align:center;margin:26px auto 0;font-size:10px;line-height:1.8;color:#9a909a}
+@media(max-width:760px){.jar-page{padding:55px 7% 75px}.jar-stage{grid-template-columns:1fr;gap:0}.jar-side-note{display:none}.jar-wrap{width:min(88%,340px)}.jar-quote-card{margin-top:24px;padding:27px 23px}.jar-cta{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.jar-wrap,.jar-slip{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html#home"><span>semestr</span><b>PSYCHOLOGIE</b></a><button class="menu" aria-label="Otevřít navigaci" aria-expanded="false">☰</button><nav><a href="index.html#archiv">Archiv</a><a href="index.html#tym">Náš tým</a><a href="index.html#o-nas">O nás</a><a href="index.html#podpora">Podpořte nás</a><a class="library-nav-link" href="knihovnicka.html">Knihovnička</a><a class="thoughts-nav-link" href="sklenice-myslenek.html" aria-current="page">Sklenice myšlenek</a><a class="contact-link" href="index.html#kontakt">Kontakt</a><a class="apply-nav-link" href="zapoj-se.html">Piš s námi</a></nav></header>
+<main class="jar-page">
+<section class="jar-intro"><p class="eyebrow">MALÁ ZASTÁVKA V KAŽDODENNOSTI</p><h1>Sklenice <em>myšlenek.</em></h1><p>Někdy stačí jediná věta, která nám na chvíli změní úhel pohledu. Vytáhněte si jednu — třeba právě tu, kterou dnes potřebujete.</p></section>
+<div class="jar-stage">
+<p class="jar-side-note">„Ne všechno, co stojí za přemýšlení, potřebuje okamžitou odpověď.“</p>
+<div>
+<div class="jar-wrap" id="jar" role="button" tabindex="0" aria-label="Vytáhnout náhodnou myšlenku ze sklenice">
+<svg class="jar-svg" viewBox="0 0 400 430" role="img" aria-label="Ilustrace sklenice plné barevných papírků s myšlenkami">
+<defs>
+ <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".76"/><stop offset=".48" stop-color="#e9dce9" stop-opacity=".35"/><stop offset="1" stop-color="#cbb4d0" stop-opacity=".45"/></linearGradient>
+ <linearGradient id="jarbase" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#b99abb" stop-opacity=".23"/></linearGradient>
+ <clipPath id="jarclip"><path d="M92 115 Q92 94 115 94 H285 Q308 94 308 115 L326 340 Q328 380 288 385 H112 Q72 380 74 340Z"/></clipPath>
+</defs>
+<ellipse cx="200" cy="394" rx="133" ry="17" fill="#6b4c70" opacity=".10"/>
+<g clip-path="url(#jarclip)">
+ <rect x="70" y="95" width="260" height="300" fill="url(#jarbase)"/>
+ <g opacity=".95">
+  <path d="M91 319l83-19 10 51-82 18z" fill="#e9c8d8"/><path d="M184 337l92-26 13 48-91 24z" fill="#d8cde9"/>
+  <path d="M105 265l72-15 12 48-74 17z" fill="#f2dfad"/><path d="M194 280l95-17 8 47-95 18z" fill="#c6d9ce"/>
+  <path d="M84 215l82-19 12 47-82 20z" fill="#d9c9e8"/><path d="M180 224l101-21 11 48-101 22z" fill="#f0d0c4"/>
+  <path d="M107 163l85-16 9 44-85 18z" fill="#e8d8a9"/><path d="M208 165l79-14 8 43-80 17z" fill="#d0dfd7"/>
+  <path d="M140 112l76-10 8 39-77 12z" fill="#e8cadd"/>
+ </g>
+ <path d="M89 122q7-15 19-16" fill="none" stroke="#fff" stroke-width="8" opacity=".35" stroke-linecap="round"/>
+</g>
+<path d="M92 115 Q92 94 115 94 H285 Q308 94 308 115 L326 340 Q328 380 288 385 H112 Q72 380 74 340Z" fill="url(#glass)" stroke="#b99fbd" stroke-width="4"/>
+<path d="M105 119 Q105 109 118 109 H282 Q295 109 295 121 L311 337 Q313 365 284 369 H116 Q87 365 89 337Z" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
+<path d="M110 85 Q110 72 126 72 H274 Q290 72 290 85 V103 H110Z" fill="#c5a7c8" stroke="#9d7ca2" stroke-width="4"/>
+<path d="M117 76h166" stroke="#f8eff8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M93 146q-8 88-3 171" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55" fill="none"/>
+<path d="M307 163q8 80 7 125" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45" fill="none"/>
+<g id="floatingSlip" class="jar-slip">
+ <path d="M115 183l166-21 17 102-166 21z" fill="#f8f0d9" stroke="#d7c6a9" stroke-width="2"/>
+ <path d="M130 202l123-15M134 217l108-13M138 232l83-10" stroke="#bba9a4" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+ <path d="M280 162l18 102" stroke="#fff" stroke-width="3" opacity=".6"/>
+</g>
+<path d="M112 386q88 18 176 0" fill="none" stroke="#fff" stroke-width="4" opacity=".65"/>
+<g fill="#b68bb8" opacity=".65"><circle cx="55" cy="174" r="4"/><circle cx="340" cy="235" r="5"/><circle cx="64" cy="300" r="3"/><circle cx="333" cy="130" r="3"/></g>
+</svg>
+</div>
+<div class="jar-cta"><button class="button" id="drawButton" type="button">VYTÁHNOUT MYŠLENKU</button><p class="jar-hint">KLIKNĚTE NA SKLENICI NEBO TLAČÍTKO</p></div>
+</div>
+<p class="jar-side-note right">„I malá změna perspektivy může otevřít nový prostor.“</p>
+</div>
+<section class="jar-quote-card" aria-live="polite" aria-atomic="true"><p class="quote-mark">“</p><p id="quoteText">Zpomalit neznamená přestat jít dopředu.</p><p id="quoteCredit">MYŠLENKA ZE SKLENICE</p></section>
+<p class="jar-bottom-note">Autorské myšlenky připravené pro chvíle zastavení · Semestr Psychologie</p>
+</main>
+<footer><a class="brand" href="index.html#home"><span>semestr</span><b>PSYCHOLOGIE</b></a><p>Studentský časopis Katedry psychologie<br>Filozofické fakulty Ostravské univerzity</p><a href="index.html#home">ZPĚT NAHORU ↑</a><small>© SEMESTR PSYCHOLOGIE · 2026</small></footer>
+<script src="script.js"></script>
+<script>
+(()=>{const thoughts=[
+"Zpomalit neznamená přestat jít dopředu.",
+"To, co cítíme, nemusí být celý příběh. Je to ale jeho důležitá část.",
+"Někdy se neposouváme tím, že najdeme odpověď, ale tím, že položíme lepší otázku.",
+"Porozumění začíná tam, kde na chvíli odložíme potřebu soudit.",
+"Nemusíme každou myšlenku poslouchat jen proto, že se ozvala.",
+"Odpočinek není odměna za výkon. Je jednou z podmínek života.",
+"Změna perspektivy nevymaže problém, ale může nám ukázat další cestu.",
+"To, že něčemu nerozumíme, ještě neznamená, že to nemá smysl.",
+"Blízkost někdy začíná obyčejnou ochotou zůstat a naslouchat.",
+"Ne všechno, co je měřitelné, je důležité. A ne všechno důležité lze snadno změřit.",
+"Naše minulost nás ovlivňuje, ale nemusí za nás rozhodovat.",
+"Je v pořádku být člověkem, který se právě učí.",
+"Pozornost je způsob, jakým dáváme světu najevo, že nám na něm záleží.",
+"Mezi podnětem a reakcí se někdy skrývá malý prostor pro volbu.",
+"Nemusíme mít jasno v celém životě, abychom mohli udělat další krok.",
+"Zranitelnost není opakem síly. Někdy je její nejupřímnější podobou.",
+"Každý člověk je víc než nejsložitější chvíle, kterou právě prožívá.",
+"Naslouchat neznamená čekat, až budeme moci odpovědět."
+];let last=-1;const text=document.getElementById('quoteText'),credit=document.getElementById('quoteCredit'),slip=document.getElementById('floatingSlip');function draw(){let n;do{n=Math.floor(Math.random()*thoughts.length)}while(n===last);last=n;text.textContent=thoughts[n];credit.textContent='MYŠLENKA ZE SKLENICE';slip.classList.remove('jar-slip');void slip.getBoundingClientRect();slip.classList.add('jar-slip');}document.getElementById('drawButton').addEventListener('click',draw);const jar=document.getElementById('jar');jar.addEventListener('click',draw);jar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();draw()}})})();
+</script>
+</body></html>
