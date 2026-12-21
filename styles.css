@@ -2884,3 +2884,125 @@ nav .library-nav-link:hover,nav .contact-link:hover,nav .apply-nav-link:hover{
     margin:0 8px 0 0!important;
   }
 }
+
+
+/* =========================================================
+   A little more life, beyond the cover.
+   Quiet editorial motion for the archive, library and pages.
+   ========================================================= */
+@keyframes semestrRevealIn{
+  from{opacity:0;transform:translate3d(0,22px,0) scale(.992);filter:blur(3px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+.motion-ready .semestr-reveal{
+  opacity:0;
+  transform:translate3d(0,22px,0) scale(.992);
+  filter:blur(3px);
+  transition:
+    opacity .82s cubic-bezier(.2,.7,.25,1),
+    transform .95s cubic-bezier(.2,.7,.25,1),
+    filter .82s ease;
+  transition-delay:var(--semestr-delay,0ms);
+  will-change:opacity,transform;
+}
+.motion-ready .semestr-reveal.is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  filter:blur(0);
+}
+.motion-ready .semestr-reveal.is-visible.semestr-reveal--soft{
+  transition-duration:1.05s;
+}
+
+/* The library should feel like a small collection of physical issues. */
+.library-item{
+  position:relative;
+  border:1px solid rgba(84,36,86,.045);
+  box-shadow:0 3px 14px rgba(48,28,48,.025);
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),
+             box-shadow .55s ease,border-color .45s ease;
+}
+.library-item:hover{
+  transform:translateY(-5px);
+  box-shadow:0 17px 38px rgba(48,28,48,.10);
+  border-color:rgba(84,36,86,.16);
+}
+.library-item>.pdf-cover img{
+  transition:transform .75s cubic-bezier(.2,.75,.25,1),filter .65s ease;
+  transform-origin:50% 55%;
+}
+.library-item:hover>.pdf-cover img{
+  transform:translateY(-4px) scale(1.018);
+  filter:saturate(1.045);
+}
+.library-item .archive-pdf-button,
+.library-back .button{
+  transition:transform .28s cubic-bezier(.2,.8,.25,1.2),box-shadow .3s ease,background-color .25s ease;
+}
+.library-item .archive-pdf-button:hover,
+.library-back .button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px rgba(62,25,68,.18);
+}
+
+/* A little ink-like movement on the invitation page. */
+.writer-card h1 em{
+  position:relative;
+  display:inline-block;
+}
+.writer-card h1 em::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-.08em;
+  height:3px;
+  border-radius:50%;
+  background:linear-gradient(90deg,rgba(84,36,86,.08),rgba(174,132,174,.72),rgba(84,36,86,.12));
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .9s cubic-bezier(.2,.7,.25,1) .25s;
+}
+.writer-card.is-visible h1 em::after{transform:scaleX(1)}
+.writer-apply{
+  transition:transform .3s cubic-bezier(.2,.8,.25,1.2),box-shadow .3s ease,background-color .3s ease;
+}
+.writer-apply:not(:disabled):hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(62,25,68,.2);
+}
+
+/* A fine, quiet underline makes the secondary-page navigation feel tactile. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  header nav>a:not(.library-nav-link):not(.contact-link):not(.apply-nav-link){
+    position:relative;
+  }
+  header nav>a:not(.library-nav-link):not(.contact-link):not(.apply-nav-link)::after{
+    content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;
+    background:var(--p);transform:scaleX(0);transform-origin:left;
+    transition:transform .28s ease;
+  }
+  header nav>a:not(.library-nav-link):not(.contact-link):not(.apply-nav-link):hover::after{
+    transform:scaleX(1);
+  }
+  #kontakt .contact-row{
+    transition:transform .35s cubic-bezier(.2,.75,.25,1);
+  }
+  #kontakt .contact-row:hover{transform:translateX(4px)}
+}
+
+@media(max-width:760px){
+  .library-item:hover{transform:none;box-shadow:0 3px 14px rgba(48,28,48,.025)}
+  .library-item:hover>.pdf-cover img{transform:none;filter:none}
+  #kontakt .contact-row:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .motion-ready .semestr-reveal{
+    opacity:1!important;transform:none!important;filter:none!important;transition:none!important;
+  }
+  .library-item,.library-item>.pdf-cover img,.library-item .archive-pdf-button,
+  .library-back .button,.writer-apply,#kontakt .contact-row,
+  header nav>a::after{transition:none!important}
+  .library-item:hover,.library-item:hover>.pdf-cover img,
+  .library-item .archive-pdf-button:hover,.library-back .button:hover,
+  .writer-apply:not(:disabled):hover,#kontakt .contact-row:hover{transform:none!important;box-shadow:none!important}
+  .writer-card h1 em::after{transform:scaleX(1);transition:none}
+}
