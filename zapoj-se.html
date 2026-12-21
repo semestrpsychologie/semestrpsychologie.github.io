@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=98">
+<link rel="stylesheet" href="styles.css?v=99">
 </head>
 <body>
 <header>
@@ -38,15 +38,6 @@
     <a class="writer-back" href="index.html">← Zpět na hlavní stránku</a>
   </article>
 </main>
-<script>
-const menuButton=document.querySelector(".menu");
-const nav=document.querySelector("header nav");
-if(menuButton&&nav){
-  menuButton.addEventListener("click",()=>{
-    const open=nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded",String(open));
-  });
-}
-</script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
