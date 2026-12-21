@@ -3006,3 +3006,12 @@ nav .library-nav-link:hover,nav .contact-link:hover,nav .apply-nav-link:hover{
   .writer-apply:not(:disabled):hover,#kontakt .contact-row:hover{transform:none!important;box-shadow:none!important}
   .writer-card h1 em::after{transform:scaleX(1);transition:none}
 }
+
+
+/* Knihovnička: soften the archive panels to match the rounded cards elsewhere. */
+.library-page .library-top,
+.library-page .library-item,
+.library-page .library-back{
+  border-radius:8px!important;
+}
+.library-page .library-item{overflow:hidden}
