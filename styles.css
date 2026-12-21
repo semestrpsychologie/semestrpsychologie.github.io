@@ -696,7 +696,8 @@
   z-index:1;
 }
 @media(max-width:760px){
-  #kontakt .contact-row::after{height:48px;opacity:.62}
+  /* Keep the mobile contact washes the same full size and opacity as desktop. */
+  #kontakt .contact-row::after{height:58px;opacity:.72}
 }
 
 
